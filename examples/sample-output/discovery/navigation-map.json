@@ -1,0 +1,542 @@
+{
+  "primary_navigation": [
+    {
+      "label": "Home",
+      "href": "http://127.0.0.1:50617/",
+      "in_dropdown": false
+    },
+    {
+      "label": "About",
+      "href": "http://127.0.0.1:50617/about",
+      "in_dropdown": false
+    },
+    {
+      "label": "Services",
+      "href": "http://127.0.0.1:50617/services",
+      "in_dropdown": true
+    },
+    {
+      "label": "UI Design",
+      "href": "http://127.0.0.1:50617/services/design",
+      "in_dropdown": true
+    },
+    {
+      "label": "Interactive",
+      "href": "http://127.0.0.1:50617/interactive",
+      "in_dropdown": false
+    },
+    {
+      "label": "SPA Route",
+      "href": "http://127.0.0.1:50617/spa",
+      "in_dropdown": false
+    },
+    {
+      "label": "Contact",
+      "href": "http://127.0.0.1:50617/contact",
+      "in_dropdown": false
+    },
+    {
+      "label": "External Docs",
+      "href": "https://external.example.org/docs",
+      "in_dropdown": false
+    }
+  ],
+  "footer_navigation": [
+    {
+      "label": "About Us",
+      "href": "http://127.0.0.1:50617/about"
+    },
+    {
+      "label": "Broken Link",
+      "href": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "label": "Legacy About",
+      "href": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "label": "About Tracking Query",
+      "href": "http://127.0.0.1:50617/about?ref=footer&utm_source=test"
+    },
+    {
+      "label": "About Summary Query",
+      "href": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "label": "Back to top",
+      "href": "http://127.0.0.1:50617/#top"
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "page": "http://127.0.0.1:50617/services/design",
+      "trail": [
+        "Home",
+        "Services",
+        "UI Design"
+      ]
+    }
+  ],
+  "orphan_pages": [
+    "http://127.0.0.1:50617/orphan"
+  ],
+  "page_relationships": [
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/orphan",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/services/design",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/interactive",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa",
+      "to": "http://127.0.0.1:50617/spa-child"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/contact",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/old-about",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/about?view=summary",
+      "to": "http://127.0.0.1:50617/spa"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/about?view=summary"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/broken-link"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/contact"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/interactive"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/old-about"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/services"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/services/design"
+    },
+    {
+      "from": "http://127.0.0.1:50617/spa-child",
+      "to": "http://127.0.0.1:50617/spa"
+    }
+  ],
+  "inbound_counts": {
+    "http://127.0.0.1:50617/": 11,
+    "http://127.0.0.1:50617/about": 11,
+    "http://127.0.0.1:50617/services": 11,
+    "http://127.0.0.1:50617/services/design": 11,
+    "http://127.0.0.1:50617/interactive": 11,
+    "http://127.0.0.1:50617/spa": 11,
+    "http://127.0.0.1:50617/contact": 11,
+    "http://127.0.0.1:50617/broken-link": 11,
+    "http://127.0.0.1:50617/old-about": 11,
+    "http://127.0.0.1:50617/about?view=summary": 11,
+    "http://127.0.0.1:50617/spa-child": 1
+  }
+}

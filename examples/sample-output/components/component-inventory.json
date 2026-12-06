@@ -1,0 +1,401 @@
+{
+  "components": [
+    {
+      "component": "Accordion",
+      "reuse_status": "visually_similar_unverified",
+      "pages_count": 10,
+      "pages": [
+        "/",
+        "/about",
+        "/contact",
+        "/interactive",
+        "/old-about",
+        "/orphan",
+        "/services",
+        "/services/design",
+        "/spa",
+        "/spa-child"
+      ],
+      "occurrences": [
+        {
+          "page": "/",
+          "section_id": "home-header-1"
+        },
+        {
+          "page": "/about",
+          "section_id": "about-header-1"
+        },
+        {
+          "page": "/orphan",
+          "section_id": "orphan-header-1"
+        },
+        {
+          "page": "/services",
+          "section_id": "services-header-1"
+        },
+        {
+          "page": "/services/design",
+          "section_id": "services-design-header-1"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-header-1"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-faq-3"
+        },
+        {
+          "page": "/spa",
+          "section_id": "spa-header-1"
+        },
+        {
+          "page": "/contact",
+          "section_id": "contact-header-1"
+        },
+        {
+          "page": "/old-about",
+          "section_id": "old-about-header-1"
+        },
+        {
+          "page": "/spa-child",
+          "section_id": "spa-child-header-1"
+        }
+      ]
+    },
+    {
+      "component": "Button",
+      "reuse_status": "visually_similar_unverified",
+      "pages_count": 10,
+      "pages": [
+        "/",
+        "/about",
+        "/contact",
+        "/interactive",
+        "/old-about",
+        "/orphan",
+        "/services",
+        "/services/design",
+        "/spa",
+        "/spa-child"
+      ],
+      "occurrences": [
+        {
+          "page": "/",
+          "section_id": "home-header-1"
+        },
+        {
+          "page": "/",
+          "section_id": "home-hero-2"
+        },
+        {
+          "page": "/about",
+          "section_id": "about-header-1"
+        },
+        {
+          "page": "/orphan",
+          "section_id": "orphan-header-1"
+        },
+        {
+          "page": "/services",
+          "section_id": "services-header-1"
+        },
+        {
+          "page": "/services/design",
+          "section_id": "services-design-header-1"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-header-1"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-hero-2"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-faq-3"
+        },
+        {
+          "page": "/spa",
+          "section_id": "spa-header-1"
+        },
+        {
+          "page": "/contact",
+          "section_id": "contact-header-1"
+        },
+        {
+          "page": "/contact",
+          "section_id": "contact-contact-2"
+        },
+        {
+          "page": "/old-about",
+          "section_id": "old-about-header-1"
+        },
+        {
+          "page": "/spa-child",
+          "section_id": "spa-child-header-1"
+        }
+      ]
+    },
+    {
+      "component": "Card",
+      "reuse_status": "single_page_occurrence",
+      "pages_count": 1,
+      "pages": [
+        "/"
+      ],
+      "occurrences": [
+        {
+          "page": "/",
+          "section_id": "home-features-3"
+        }
+      ]
+    },
+    {
+      "component": "Form",
+      "reuse_status": "single_page_occurrence",
+      "pages_count": 1,
+      "pages": [
+        "/contact"
+      ],
+      "occurrences": [
+        {
+          "page": "/contact",
+          "section_id": "contact-contact-2"
+        }
+      ]
+    },
+    {
+      "component": "MainFooter",
+      "reuse_status": "confirmed_structural_landmark_reuse",
+      "pages_count": 10,
+      "pages": [
+        "/",
+        "/about",
+        "/contact",
+        "/interactive",
+        "/old-about",
+        "/orphan",
+        "/services",
+        "/services/design",
+        "/spa",
+        "/spa-child"
+      ],
+      "occurrences": [
+        {
+          "page": "/",
+          "section_id": "home-footer-5"
+        },
+        {
+          "page": "/about",
+          "section_id": "about-footer-5"
+        },
+        {
+          "page": "/orphan",
+          "section_id": "orphan-footer-3"
+        },
+        {
+          "page": "/services",
+          "section_id": "services-footer-3"
+        },
+        {
+          "page": "/services/design",
+          "section_id": "services-design-footer-4"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-footer-4"
+        },
+        {
+          "page": "/spa",
+          "section_id": "spa-footer-3"
+        },
+        {
+          "page": "/contact",
+          "section_id": "contact-footer-3"
+        },
+        {
+          "page": "/old-about",
+          "section_id": "old-about-footer-5"
+        },
+        {
+          "page": "/spa-child",
+          "section_id": "spa-child-footer-3"
+        }
+      ]
+    },
+    {
+      "component": "MainHeader",
+      "reuse_status": "confirmed_structural_landmark_reuse",
+      "pages_count": 10,
+      "pages": [
+        "/",
+        "/about",
+        "/contact",
+        "/interactive",
+        "/old-about",
+        "/orphan",
+        "/services",
+        "/services/design",
+        "/spa",
+        "/spa-child"
+      ],
+      "occurrences": [
+        {
+          "page": "/",
+          "section_id": "home-header-1"
+        },
+        {
+          "page": "/about",
+          "section_id": "about-header-1"
+        },
+        {
+          "page": "/orphan",
+          "section_id": "orphan-header-1"
+        },
+        {
+          "page": "/services",
+          "section_id": "services-header-1"
+        },
+        {
+          "page": "/services/design",
+          "section_id": "services-design-header-1"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-header-1"
+        },
+        {
+          "page": "/spa",
+          "section_id": "spa-header-1"
+        },
+        {
+          "page": "/contact",
+          "section_id": "contact-header-1"
+        },
+        {
+          "page": "/old-about",
+          "section_id": "old-about-header-1"
+        },
+        {
+          "page": "/spa-child",
+          "section_id": "spa-child-header-1"
+        }
+      ]
+    },
+    {
+      "component": "NavigationMenu",
+      "reuse_status": "visually_similar_unverified",
+      "pages_count": 10,
+      "pages": [
+        "/",
+        "/about",
+        "/contact",
+        "/interactive",
+        "/old-about",
+        "/orphan",
+        "/services",
+        "/services/design",
+        "/spa",
+        "/spa-child"
+      ],
+      "occurrences": [
+        {
+          "page": "/",
+          "section_id": "home-header-1"
+        },
+        {
+          "page": "/",
+          "section_id": "home-footer-5"
+        },
+        {
+          "page": "/about",
+          "section_id": "about-header-1"
+        },
+        {
+          "page": "/about",
+          "section_id": "about-footer-5"
+        },
+        {
+          "page": "/orphan",
+          "section_id": "orphan-header-1"
+        },
+        {
+          "page": "/orphan",
+          "section_id": "orphan-footer-3"
+        },
+        {
+          "page": "/services",
+          "section_id": "services-header-1"
+        },
+        {
+          "page": "/services",
+          "section_id": "services-footer-3"
+        },
+        {
+          "page": "/services/design",
+          "section_id": "services-design-header-1"
+        },
+        {
+          "page": "/services/design",
+          "section_id": "services-design-footer-4"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-header-1"
+        },
+        {
+          "page": "/interactive",
+          "section_id": "interactive-footer-4"
+        },
+        {
+          "page": "/spa",
+          "section_id": "spa-header-1"
+        },
+        {
+          "page": "/spa",
+          "section_id": "spa-footer-3"
+        },
+        {
+          "page": "/contact",
+          "section_id": "contact-header-1"
+        },
+        {
+          "page": "/contact",
+          "section_id": "contact-footer-3"
+        },
+        {
+          "page": "/old-about",
+          "section_id": "old-about-header-1"
+        },
+        {
+          "page": "/old-about",
+          "section_id": "old-about-footer-5"
+        },
+        {
+          "page": "/spa-child",
+          "section_id": "spa-child-header-1"
+        },
+        {
+          "page": "/spa-child",
+          "section_id": "spa-child-footer-3"
+        }
+      ]
+    },
+    {
+      "component": "Tabs",
+      "reuse_status": "single_page_occurrence",
+      "pages_count": 1,
+      "pages": [
+        "/interactive"
+      ],
+      "occurrences": [
+        {
+          "page": "/interactive",
+          "section_id": "interactive-hero-2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "measurement_method": "computed_style",
+  "note": "Measured from rendered DOM via window.getComputedStyle in headless Chromium.",
+  "colors": {
+    "background_colors": [
+      "rgb(255, 255, 255)"
+    ],
+    "text_colors": [
+      "rgb(31, 41, 55)"
+    ],
+    "accent_and_cta_colors": [
+      "rgb(240, 240, 240)",
+      "rgb(37, 99, 235)"
+    ]
+  },
+  "typography": {
+    "font_families": [
+      "Arial, sans-serif"
+    ],
+    "body_text": {
+      "font_family": "Arial, sans-serif",
+      "font_size": "16px",
+      "font_weight": "400",
+      "line_height": "normal",
+      "color": "rgb(31, 41, 55)",
+      "background_color": "rgb(255, 255, 255)"
+    },
+    "heading_hierarchy": {
+      "h1": {
+        "font_family": "Arial, sans-serif",
+        "font_size": "32px",
+        "font_weight": "700",
+        "line_height": "normal",
+        "color": "rgb(31, 41, 55)"
+      },
+      "h2": {
+        "font_family": "Arial, sans-serif",
+        "font_size": "24px",
+        "font_weight": "700",
+        "line_height": "normal",
+        "color": "rgb(31, 41, 55)"
+      },
+      "h3": {
+        "font_family": "Arial, sans-serif",
+        "font_size": "18.72px",
+        "font_weight": "700",
+        "line_height": "normal",
+        "color": "rgb(31, 41, 55)"
+      }
+    }
+  },
+  "radii": [
+    "6px"
+  ],
+  "shadows": [],
+  "layout": {
+    "container_widths": [
+      "1120px"
+    ],
+    "grid_systems_detected": [
+      "grid"
+    ]
+  },
+  "buttons": [
+    {
+      "background_color": "rgb(240, 240, 240)",
+      "color": "rgb(0, 0, 0)",
+      "border_radius": "0px",
+      "font_size": "13.3333px",
+      "font_weight": "400"
+    },
+    {
+      "background_color": "rgb(37, 99, 235)",
+      "color": "rgb(255, 255, 255)",
+      "border_radius": "6px",
+      "font_size": "16px",
+      "font_weight": "400"
+    },
+    {
+      "background_color": "rgb(240, 240, 240)",
+      "color": "rgb(0, 0, 0)",
+      "border_radius": "0px",
+      "font_size": "13.3333px",
+      "font_weight": "400"
+    },
+    {
+      "background_color": "rgb(240, 240, 240)",
+      "color": "rgb(0, 0, 0)",
+      "border_radius": "0px",
+      "font_size": "13.3333px",
+      "font_weight": "400"
+    },
+    {
+      "background_color": "rgb(240, 240, 240)",
+      "color": "rgb(0, 0, 0)",
+      "border_radius": "0px",
+      "font_size": "13.3333px",
+      "font_weight": "400"
+    }
+  ]
+}

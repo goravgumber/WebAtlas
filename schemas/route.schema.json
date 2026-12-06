@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webatlas.dev/schemas/route.schema.json",
+  "title": "WebAtlasRoute",
+  "type": "object",
+  "required": [
+    "id",
+    "url",
+    "normalized_path",
+    "discovery_status",
+    "discovery_methods"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "url": { "type": "string" },
+    "normalized_path": { "type": "string" },
+    "canonical_url": { "type": ["string", "null"] },
+    "discovery_status": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "inferred",
+        "redirected",
+        "duplicate",
+        "broken",
+        "inaccessible",
+        "orphan",
+        "query_variation",
+        "anchor"
+      ]
+    },
+    "discovery_methods": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "http_status": { "type": ["integer", "null"] },
+    "redirect_target": { "type": ["string", "null"] },
+    "duplicate_of": { "type": ["string", "null"] },
+    "pattern": { "type": ["string", "null"] },
+    "depth": { "type": "integer", "minimum": 0 },
+    "page_type": { "type": ["string", "null"] },
+    "title": { "type": ["string", "null"] },
+    "source_urls": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": ["string", "null"] }
+  }
+}

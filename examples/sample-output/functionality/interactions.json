@@ -1,0 +1,275 @@
+[
+  {
+    "id": "home-btn-1",
+    "element_name": "Menu",
+    "element_type": "button",
+    "page": "/",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Detected button element (static inspection only)",
+    "destination_or_state": null,
+    "verified": false,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/",
+      "selector": "button",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "static_html",
+      "verification_status": "unverified_static_only",
+      "confidence": "low"
+    }
+  },
+  {
+    "id": "about-btn-1",
+    "element_name": "Menu",
+    "element_type": "button",
+    "page": "/about",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Detected button element (static inspection only)",
+    "destination_or_state": null,
+    "verified": false,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/about",
+      "selector": "button",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "static_html",
+      "verification_status": "unverified_static_only",
+      "confidence": "low"
+    }
+  },
+  {
+    "id": "orphan-btn-1",
+    "element_name": "Menu",
+    "element_type": "button",
+    "page": "/orphan",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Detected button element (static inspection only)",
+    "destination_or_state": null,
+    "verified": false,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/orphan",
+      "selector": "button",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "static_html",
+      "verification_status": "unverified_static_only",
+      "confidence": "low"
+    }
+  },
+  {
+    "id": "services-btn-1",
+    "element_name": "Menu",
+    "element_type": "button",
+    "page": "/services",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Detected button element (static inspection only)",
+    "destination_or_state": null,
+    "verified": false,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/services",
+      "selector": "button",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "static_html",
+      "verification_status": "unverified_static_only",
+      "confidence": "low"
+    }
+  },
+  {
+    "id": "services-design-btn-1",
+    "element_name": "Menu",
+    "element_type": "button",
+    "page": "/services/design",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Detected button element (static inspection only)",
+    "destination_or_state": null,
+    "verified": false,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/services/design",
+      "selector": "button",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "static_html",
+      "verification_status": "unverified_static_only",
+      "confidence": "low"
+    }
+  },
+  {
+    "id": "interactive-tab-1",
+    "element_name": "Tab One",
+    "element_type": "tab",
+    "page": "/interactive",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Tab clicked (aria-selected: true -> true)",
+    "destination_or_state": "panel:panel-1",
+    "verified": true,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/interactive",
+      "selector": "[role='tab']:nth-of-type(1)",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "browser_interaction",
+      "verification_status": "verified",
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "interactive-tab-2",
+    "element_name": "Tab Two",
+    "element_type": "tab",
+    "page": "/interactive",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Tab clicked (aria-selected: false -> true)",
+    "destination_or_state": "panel:panel-2",
+    "verified": true,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/interactive",
+      "selector": "[role='tab']:nth-of-type(2)",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "browser_interaction",
+      "verification_status": "verified",
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "interactive-acc-2",
+    "element_name": "How long does a redesign take?",
+    "element_type": "accordion_or_toggle",
+    "page": "/interactive",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Toggled disclosure/menu (aria-expanded: None -> None)",
+    "destination_or_state": "expanded=None",
+    "verified": true,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/interactive",
+      "selector": "details > summary, button[aria-expanded]",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "browser_interaction",
+      "verification_status": "verified",
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "interactive-acc-3",
+    "element_name": "More Info",
+    "element_type": "accordion_or_toggle",
+    "page": "/interactive",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Toggled disclosure/menu (aria-expanded: false -> true)",
+    "destination_or_state": "expanded=true",
+    "verified": true,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/interactive",
+      "selector": "details > summary, button[aria-expanded]",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "browser_interaction",
+      "verification_status": "verified",
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "spa-btn-1",
+    "element_name": "Menu",
+    "element_type": "button",
+    "page": "/spa",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Detected button element (static inspection only)",
+    "destination_or_state": null,
+    "verified": false,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/spa",
+      "selector": "button",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "static_html",
+      "verification_status": "unverified_static_only",
+      "confidence": "low"
+    }
+  },
+  {
+    "id": "contact-form-1",
+    "element_name": "inquiry-form",
+    "element_type": "form",
+    "page": "/contact",
+    "section": null,
+    "trigger": "submit (not executed for safety)",
+    "observed_behavior": "Inspected form with 2 fields: name(text,required), email(email,required)",
+    "destination_or_state": "/submit-contact",
+    "verified": true,
+    "safety_skipped": true,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/contact",
+      "selector": "#inquiry-form",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "browser_dom",
+      "verification_status": "inspected_without_submit",
+      "confidence": "high"
+    }
+  },
+  {
+    "id": "old-about-btn-1",
+    "element_name": "Menu",
+    "element_type": "button",
+    "page": "/old-about",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Detected button element (static inspection only)",
+    "destination_or_state": null,
+    "verified": false,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/old-about",
+      "selector": "button",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "static_html",
+      "verification_status": "unverified_static_only",
+      "confidence": "low"
+    }
+  },
+  {
+    "id": "spa-child-btn-1",
+    "element_name": "Menu",
+    "element_type": "button",
+    "page": "/spa-child",
+    "section": null,
+    "trigger": "click",
+    "observed_behavior": "Detected button element (static inspection only)",
+    "destination_or_state": null,
+    "verified": false,
+    "safety_skipped": false,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/spa-child",
+      "selector": "button",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "static_html",
+      "verification_status": "unverified_static_only",
+      "confidence": "low"
+    }
+  }
+]

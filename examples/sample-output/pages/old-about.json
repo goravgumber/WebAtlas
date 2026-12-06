@@ -1,0 +1,260 @@
+{
+  "id": "page-old-about",
+  "route": "/old-about",
+  "url": "http://127.0.0.1:50617/old-about",
+  "page_type": "about_page",
+  "title": "About Northstar Studio",
+  "discovery_status": "redirected",
+  "analysis_status": "complete",
+  "http_status": 200,
+  "rendered_with_browser": true,
+  "sections": [
+    {
+      "id": "old-about-header-1",
+      "name": "Site Header & Navigation",
+      "section_type": "header",
+      "order": 1,
+      "purpose": "Provide primary site navigation and branding",
+      "heading": null,
+      "subheading": null,
+      "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+      "descriptions": [],
+      "elements": [
+        "CTA",
+        "Navigation"
+      ],
+      "images_and_media": [],
+      "ctas": [
+        {
+          "label": "Menu",
+          "href": null,
+          "style_hint": "mobile-menu-btn"
+        }
+      ],
+      "ui_components": [
+        "NavigationMenu",
+        "Accordion",
+        "Button"
+      ],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [
+        "button:Toggle Menu"
+      ],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/old-about",
+        "selector": "header",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+        "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "old-about-about-2",
+      "name": "About & Company Story",
+      "section_type": "about",
+      "order": 2,
+      "purpose": "Explain company background, story, or identity",
+      "heading": "About Northstar Studio",
+      "subheading": null,
+      "content_summary": "Founded in 2020 to help teams ship better web products.",
+      "descriptions": [
+        "Founded in 2020 to help teams ship better web products."
+      ],
+      "elements": [
+        "Heading",
+        "Description"
+      ],
+      "images_and_media": [],
+      "ctas": [],
+      "ui_components": [],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/old-about",
+        "selector": "#about-intro",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+        "snippet": "About Northstar Studio Founded in 2020 to help teams ship better web products.",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "old-about-mission-3",
+      "name": "Mission & Vision",
+      "section_type": "mission",
+      "order": 3,
+      "purpose": "Communicate mission, vision, or core values",
+      "heading": "Our Mission & Vision",
+      "subheading": null,
+      "content_summary": "Clarity, speed, and accessibility first.",
+      "descriptions": [
+        "Clarity, speed, and accessibility first."
+      ],
+      "elements": [
+        "Heading",
+        "Description"
+      ],
+      "images_and_media": [],
+      "ctas": [],
+      "ui_components": [],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/old-about",
+        "selector": "#mission",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+        "snippet": "Our Mission & Vision Clarity, speed, and accessibility first.",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "old-about-team-4",
+      "name": "Team & Leadership",
+      "section_type": "team",
+      "order": 4,
+      "purpose": "Introduce team members or leadership",
+      "heading": "Leadership Team",
+      "subheading": null,
+      "content_summary": "Meet the engineers and designers behind Northstar.",
+      "descriptions": [
+        "Meet the engineers and designers behind Northstar."
+      ],
+      "elements": [
+        "Heading",
+        "Description"
+      ],
+      "images_and_media": [],
+      "ctas": [],
+      "ui_components": [],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/old-about",
+        "selector": "#team",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+        "snippet": "Leadership Team Meet the engineers and designers behind Northstar.",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "old-about-footer-5",
+      "name": "Site Footer",
+      "section_type": "footer",
+      "order": 5,
+      "purpose": "Provide secondary navigation, legal links, and company info",
+      "heading": null,
+      "subheading": null,
+      "content_summary": "© 2026 Northstar Studio",
+      "descriptions": [
+        "© 2026 Northstar Studio"
+      ],
+      "elements": [
+        "Description",
+        "Navigation"
+      ],
+      "images_and_media": [],
+      "ctas": [],
+      "ui_components": [
+        "NavigationMenu"
+      ],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/old-about",
+        "selector": "footer",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+        "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "shared_components": [
+    "MainHeader",
+    "MainFooter"
+  ],
+  "seo": {
+    "title": "About Northstar Studio",
+    "meta_description": "Learn about our team and mission.",
+    "canonical_url": null,
+    "headings": {
+      "h1": [
+        "About Northstar Studio"
+      ],
+      "h2": [
+        "Our Mission & Vision",
+        "Leadership Team"
+      ],
+      "h3": []
+    },
+    "open_graph": {},
+    "structured_data": [],
+    "image_alt_coverage": {
+      "total": 0,
+      "with_alt": 0,
+      "missing_alt": 0
+    },
+    "internal_links_count": 12,
+    "external_links_count": 1
+  },
+  "viewports": {
+    "desktop": {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "status": "passed",
+      "horizontal_overflow": false,
+      "scroll_width": 1440,
+      "inner_width": 1440,
+      "hidden_sections_count": 0,
+      "mobile_nav_detected": true,
+      "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+      "error": null
+    },
+    "tablet": {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "status": "passed",
+      "horizontal_overflow": false,
+      "scroll_width": 768,
+      "inner_width": 768,
+      "hidden_sections_count": 0,
+      "mobile_nav_detected": true,
+      "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\old-about-tablet.png",
+      "error": null
+    },
+    "mobile": {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "status": "passed",
+      "horizontal_overflow": false,
+      "scroll_width": 390,
+      "inner_width": 390,
+      "hidden_sections_count": 0,
+      "mobile_nav_detected": true,
+      "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\old-about-mobile.png",
+      "error": null
+    }
+  },
+  "errors": []
+}

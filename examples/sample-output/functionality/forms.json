@@ -1,0 +1,23 @@
+[
+  {
+    "id": "contact-form-1",
+    "element_name": "inquiry-form",
+    "element_type": "form",
+    "page": "/contact",
+    "section": null,
+    "trigger": "submit (not executed for safety)",
+    "observed_behavior": "Inspected form with 2 fields: name(text,required), email(email,required)",
+    "destination_or_state": "/submit-contact",
+    "verified": true,
+    "safety_skipped": true,
+    "evidence": {
+      "source_url": "http://127.0.0.1:50617/contact",
+      "selector": "#inquiry-form",
+      "screenshot": null,
+      "snippet": null,
+      "discovery_method": "browser_dom",
+      "verification_status": "inspected_without_submit",
+      "confidence": "high"
+    }
+  }
+]

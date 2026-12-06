@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webatlas.dev/schemas/website-blueprint.schema.json",
+  "title": "WebAtlasWebsiteBlueprint",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "target_url",
+    "mode",
+    "generated_at",
+    "coverage",
+    "routes",
+    "pages",
+    "navigation_map",
+    "component_inventory",
+    "design_system",
+    "interactions"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "target_url": { "type": "string" },
+    "mode": {
+      "type": "string",
+      "enum": ["quick", "deep", "page", "design", "functional", "redesign", "compare"]
+    },
+    "generated_at": { "type": "string" },
+    "browser_available": { "type": "boolean" },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "discovered_urls",
+        "analyzed_pages",
+        "failed_pages",
+        "skipped_pages",
+        "redirects",
+        "duplicates",
+        "inaccessible_routes",
+        "incomplete_pages",
+        "viewports_inspected",
+        "viewport_failures"
+      ],
+      "properties": {
+        "discovered_urls": { "type": "integer" },
+        "analyzed_pages": { "type": "integer" },
+        "failed_pages": { "type": "integer" },
+        "skipped_pages": { "type": "integer" },
+        "redirects": { "type": "integer" },
+        "duplicates": { "type": "integer" },
+        "inaccessible_routes": { "type": "integer" },
+        "incomplete_pages": { "type": "integer" },
+        "viewports_inspected": { "type": "array", "items": { "type": "string" } },
+        "viewport_failures": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": { "$ref": "route.schema.json" }
+    },
+    "pages": {
+      "type": "array",
+      "items": { "$ref": "page.schema.json" }
+    },
+    "navigation_map": { "type": "object" },
+    "component_inventory": { "type": "object" },
+    "design_system": { "type": "object" },
+    "interactions": {
+      "type": "array",
+      "items": { "$ref": "interaction.schema.json" }
+    },
+    "redesign_intelligence": { "type": "object" },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

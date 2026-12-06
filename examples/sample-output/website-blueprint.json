@@ -1,0 +1,4192 @@
+{
+  "schema_version": "1.0.0",
+  "target_url": "http://127.0.0.1:50617/",
+  "mode": "redesign",
+  "generated_at": "2026-12-06T10:55:54.109776+00:00",
+  "browser_available": true,
+  "coverage": {
+    "discovered_urls": 23,
+    "analyzed_pages": 10,
+    "failed_pages": 1,
+    "skipped_pages": 0,
+    "redirects": 1,
+    "duplicates": 1,
+    "inaccessible_routes": 0,
+    "incomplete_pages": 0,
+    "viewports_inspected": [
+      "desktop",
+      "mobile",
+      "tablet"
+    ],
+    "viewport_failures": []
+  },
+  "routes": [
+    {
+      "id": "route-home",
+      "url": "http://127.0.0.1:50617/",
+      "normalized_path": "/",
+      "canonical_url": "http://127.0.0.1:50617/",
+      "discovery_status": "confirmed",
+      "discovery_methods": [
+        "seed_url",
+        "navigation_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 0,
+      "page_type": "landing_page",
+      "title": "Northstar Studio — Home",
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/spa-child"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-about",
+      "url": "http://127.0.0.1:50617/about",
+      "normalized_path": "/about",
+      "canonical_url": null,
+      "discovery_status": "confirmed",
+      "discovery_methods": [
+        "sitemap_xml",
+        "navigation_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": "about_page",
+      "title": "About Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/spa-child"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-orphan",
+      "url": "http://127.0.0.1:50617/orphan",
+      "normalized_path": "/orphan",
+      "canonical_url": null,
+      "discovery_status": "orphan",
+      "discovery_methods": [
+        "sitemap_xml"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": "other",
+      "title": "Orphan Page",
+      "source_urls": [],
+      "notes": "Found in sitemap.xml with no inbound internal links"
+    },
+    {
+      "id": "route-services",
+      "url": "http://127.0.0.1:50617/services",
+      "normalized_path": "/services",
+      "canonical_url": null,
+      "discovery_status": "confirmed",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": "service_listing",
+      "title": "Services — Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/spa-child"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-services-design",
+      "url": "http://127.0.0.1:50617/services/design",
+      "normalized_path": "/services/design",
+      "canonical_url": null,
+      "discovery_status": "confirmed",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": "service_detail",
+      "title": "UI Design — Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/spa-child"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-interactive",
+      "url": "http://127.0.0.1:50617/interactive",
+      "normalized_path": "/interactive",
+      "canonical_url": null,
+      "discovery_status": "confirmed",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": "other",
+      "title": "Interactive Demo — Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/spa-child"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-spa",
+      "url": "http://127.0.0.1:50617/spa",
+      "normalized_path": "/spa",
+      "canonical_url": null,
+      "discovery_status": "confirmed",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": "other",
+      "title": "SPA Route — Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa-child"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-contact",
+      "url": "http://127.0.0.1:50617/contact",
+      "normalized_path": "/contact",
+      "canonical_url": null,
+      "discovery_status": "confirmed",
+      "discovery_methods": [
+        "navigation_link",
+        "internal_anchor_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": "contact_page",
+      "title": "Contact — Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/contact",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/spa-child"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-broken-link",
+      "url": "http://127.0.0.1:50617/broken-link",
+      "normalized_path": "/broken-link",
+      "canonical_url": null,
+      "discovery_status": "broken",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": 404,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa-child",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact"
+      ],
+      "notes": "HTTP 404"
+    },
+    {
+      "id": "route-old-about",
+      "url": "http://127.0.0.1:50617/old-about",
+      "normalized_path": "/old-about",
+      "canonical_url": null,
+      "discovery_status": "redirected",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": 200,
+      "redirect_target": "http://127.0.0.1:50617/about",
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": "about_page",
+      "title": "About Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/old-about",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa-child",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-about--view-summary",
+      "url": "http://127.0.0.1:50617/about?view=summary",
+      "normalized_path": "/about?view=summary",
+      "canonical_url": null,
+      "discovery_status": "query_variation",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": "http://127.0.0.1:50617/about",
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": "About Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/",
+        "http://127.0.0.1:50617/about?view=summary",
+        "http://127.0.0.1:50617/about",
+        "http://127.0.0.1:50617/orphan",
+        "http://127.0.0.1:50617/services",
+        "http://127.0.0.1:50617/services/design",
+        "http://127.0.0.1:50617/interactive",
+        "http://127.0.0.1:50617/spa-child",
+        "http://127.0.0.1:50617/spa",
+        "http://127.0.0.1:50617/contact",
+        "http://127.0.0.1:50617/old-about"
+      ],
+      "notes": null
+    },
+    {
+      "id": "route-spa-child",
+      "url": "http://127.0.0.1:50617/spa-child",
+      "normalized_path": "/spa-child",
+      "canonical_url": null,
+      "discovery_status": "confirmed",
+      "discovery_methods": [
+        "internal_anchor_link"
+      ],
+      "http_status": 200,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 2,
+      "page_type": "other",
+      "title": "SPA Child — Northstar Studio",
+      "source_urls": [
+        "http://127.0.0.1:50617/spa"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-home-top",
+      "url": "http://127.0.0.1:50617/#top",
+      "normalized_path": "/#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 0,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-about-top",
+      "url": "http://127.0.0.1:50617/about#top",
+      "normalized_path": "/about#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/about"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-orphan-top",
+      "url": "http://127.0.0.1:50617/orphan#top",
+      "normalized_path": "/orphan#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/orphan"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-services-top",
+      "url": "http://127.0.0.1:50617/services#top",
+      "normalized_path": "/services#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/services"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-services-design-top",
+      "url": "http://127.0.0.1:50617/services/design#top",
+      "normalized_path": "/services/design#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/services/design"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-interactive-top",
+      "url": "http://127.0.0.1:50617/interactive#top",
+      "normalized_path": "/interactive#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/interactive"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-spa-top",
+      "url": "http://127.0.0.1:50617/spa#top",
+      "normalized_path": "/spa#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/spa"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-contact-top",
+      "url": "http://127.0.0.1:50617/contact#top",
+      "normalized_path": "/contact#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/contact"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-old-about-top",
+      "url": "http://127.0.0.1:50617/old-about#top",
+      "normalized_path": "/old-about#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/old-about"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-about--view-summary-top",
+      "url": "http://127.0.0.1:50617/about?view=summary#top",
+      "normalized_path": "/about?view=summary#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 1,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/about?view=summary"
+      ],
+      "notes": null
+    },
+    {
+      "id": "anchor-spa-child-top",
+      "url": "http://127.0.0.1:50617/spa-child#top",
+      "normalized_path": "/spa-child#top",
+      "canonical_url": null,
+      "discovery_status": "anchor",
+      "discovery_methods": [
+        "navigation_link"
+      ],
+      "http_status": null,
+      "redirect_target": null,
+      "duplicate_of": null,
+      "pattern": null,
+      "depth": 2,
+      "page_type": null,
+      "title": null,
+      "source_urls": [
+        "http://127.0.0.1:50617/spa-child"
+      ],
+      "notes": null
+    }
+  ],
+  "pages": [
+    {
+      "id": "page-home",
+      "route": "/",
+      "url": "http://127.0.0.1:50617/",
+      "page_type": "landing_page",
+      "title": "Northstar Studio — Home",
+      "discovery_status": "confirmed",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "home-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "home-hero-2",
+          "name": "Hero Section",
+          "section_type": "hero",
+          "order": 2,
+          "purpose": "Introduce the page value proposition and primary CTA",
+          "heading": "Design Systems Built to Scale",
+          "subheading": null,
+          "content_summary": "We craft accessible, fast web applications.",
+          "descriptions": [
+            "We craft accessible, fast web applications."
+          ],
+          "elements": [
+            "Heading",
+            "Description",
+            "CTA",
+            "Media"
+          ],
+          "images_and_media": [
+            {
+              "type": "image",
+              "src": "/logo.png",
+              "alt": "Northstar Studio Logo"
+            }
+          ],
+          "ctas": [
+            {
+              "label": "Start a Project",
+              "href": "/contact",
+              "style_hint": "btn"
+            }
+          ],
+          "ui_components": [
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/",
+            "selector": "#hero",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+            "snippet": "Design Systems Built to Scale We craft accessible, fast web applications. Start a Project",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "home-features-3",
+          "name": "Features Section",
+          "section_type": "features",
+          "order": 3,
+          "purpose": "Highlight product or platform capabilities",
+          "heading": "Core Capabilities",
+          "subheading": "Architecture",
+          "content_summary": "Modular frontends.",
+          "descriptions": [
+            "Modular frontends.",
+            "Sub-second loads."
+          ],
+          "elements": [
+            "Heading",
+            "Subheading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "Card"
+          ],
+          "layout_structure": "grid",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/",
+            "selector": "#features",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+            "snippet": "Core Capabilities Architecture Modular frontends. Performance Sub-second loads.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "home-custom-4",
+          "name": "Content Section 4",
+          "section_type": "custom",
+          "order": 4,
+          "purpose": "Present page content block",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "An unnamed highlight block without a section tag or heading.",
+          "descriptions": [
+            "An unnamed highlight block without a section tag or heading."
+          ],
+          "elements": [
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/",
+            "selector": "div",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+            "snippet": "An unnamed highlight block without a section tag or heading.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "home-footer-5",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 5,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "Northstar Studio — Home",
+        "meta_description": "Product design and engineering studio.",
+        "canonical_url": "http://127.0.0.1:50617/",
+        "headings": {
+          "h1": [
+            "Design Systems Built to Scale"
+          ],
+          "h2": [
+            "Core Capabilities"
+          ],
+          "h3": [
+            "Architecture",
+            "Performance"
+          ]
+        },
+        "open_graph": {
+          "og:title": "Northstar Studio"
+        },
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 1,
+          "with_alt": 1,
+          "missing_alt": 0
+        },
+        "internal_links_count": 13,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\home-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\home-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-about",
+      "route": "/about",
+      "url": "http://127.0.0.1:50617/about",
+      "page_type": "about_page",
+      "title": "About Northstar Studio",
+      "discovery_status": "confirmed",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "about-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/about",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\about-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "about-about-2",
+          "name": "About & Company Story",
+          "section_type": "about",
+          "order": 2,
+          "purpose": "Explain company background, story, or identity",
+          "heading": "About Northstar Studio",
+          "subheading": null,
+          "content_summary": "Founded in 2020 to help teams ship better web products.",
+          "descriptions": [
+            "Founded in 2020 to help teams ship better web products."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/about",
+            "selector": "#about-intro",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\about-desktop.png",
+            "snippet": "About Northstar Studio Founded in 2020 to help teams ship better web products.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "about-mission-3",
+          "name": "Mission & Vision",
+          "section_type": "mission",
+          "order": 3,
+          "purpose": "Communicate mission, vision, or core values",
+          "heading": "Our Mission & Vision",
+          "subheading": null,
+          "content_summary": "Clarity, speed, and accessibility first.",
+          "descriptions": [
+            "Clarity, speed, and accessibility first."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/about",
+            "selector": "#mission",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\about-desktop.png",
+            "snippet": "Our Mission & Vision Clarity, speed, and accessibility first.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "about-team-4",
+          "name": "Team & Leadership",
+          "section_type": "team",
+          "order": 4,
+          "purpose": "Introduce team members or leadership",
+          "heading": "Leadership Team",
+          "subheading": null,
+          "content_summary": "Meet the engineers and designers behind Northstar.",
+          "descriptions": [
+            "Meet the engineers and designers behind Northstar."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/about",
+            "selector": "#team",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\about-desktop.png",
+            "snippet": "Leadership Team Meet the engineers and designers behind Northstar.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "about-footer-5",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 5,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/about",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\about-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "About Northstar Studio",
+        "meta_description": "Learn about our team and mission.",
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "About Northstar Studio"
+          ],
+          "h2": [
+            "Our Mission & Vision",
+            "Leadership Team"
+          ],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 12,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\about-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\about-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\about-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-orphan",
+      "route": "/orphan",
+      "url": "http://127.0.0.1:50617/orphan",
+      "page_type": "other",
+      "title": "Orphan Page",
+      "discovery_status": "orphan",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "orphan-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/orphan",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\orphan-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "orphan-hero-2",
+          "name": "Hero Section",
+          "section_type": "hero",
+          "order": 2,
+          "purpose": "Introduce the page value proposition and primary CTA",
+          "heading": "Orphan Landing",
+          "subheading": null,
+          "content_summary": "Only in sitemap.",
+          "descriptions": [
+            "Only in sitemap."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/orphan",
+            "selector": "section",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\orphan-desktop.png",
+            "snippet": "Orphan Landing Only in sitemap.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "orphan-footer-3",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 3,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/orphan",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\orphan-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "Orphan Page",
+        "meta_description": null,
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "Orphan Landing"
+          ],
+          "h2": [],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 12,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\orphan-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\orphan-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\orphan-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-services",
+      "route": "/services",
+      "url": "http://127.0.0.1:50617/services",
+      "page_type": "service_listing",
+      "title": "Services — Northstar Studio",
+      "discovery_status": "confirmed",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "services-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/services",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\services-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "services-services-2",
+          "name": "Services Section",
+          "section_type": "services",
+          "order": 2,
+          "purpose": "Present services or solutions offered",
+          "heading": "Our Services",
+          "subheading": null,
+          "content_summary": "Strategy, UX, and engineering.",
+          "descriptions": [
+            "Strategy, UX, and engineering."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/services",
+            "selector": "section.services",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\services-desktop.png",
+            "snippet": "Our Services Strategy, UX, and engineering.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "services-footer-3",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 3,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/services",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\services-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "Services — Northstar Studio",
+        "meta_description": null,
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "Our Services"
+          ],
+          "h2": [],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 12,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\services-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\services-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\services-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-services-design",
+      "route": "/services/design",
+      "url": "http://127.0.0.1:50617/services/design",
+      "page_type": "service_detail",
+      "title": "UI Design — Northstar Studio",
+      "discovery_status": "confirmed",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "services-design-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/services/design",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\services-design-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "services-design-custom-2",
+          "name": "Section: Breadcrumb",
+          "section_type": "custom",
+          "order": 2,
+          "purpose": "Present 'Breadcrumb' content",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Home / Services / UI Design",
+          "descriptions": [],
+          "elements": [],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/services/design",
+            "selector": "nav",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\services-design-desktop.png",
+            "snippet": "Home / Services / UI Design",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "services-design-custom-3",
+          "name": "Section: UI Design",
+          "section_type": "custom",
+          "order": 3,
+          "purpose": "Present content related to 'UI Design'",
+          "heading": "UI Design",
+          "subheading": null,
+          "content_summary": "Component libraries and tokens.",
+          "descriptions": [
+            "Component libraries and tokens."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/services/design",
+            "selector": "section",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\services-design-desktop.png",
+            "snippet": "UI Design Component libraries and tokens.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "services-design-footer-4",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 4,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/services/design",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\services-design-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "UI Design — Northstar Studio",
+        "meta_description": null,
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "UI Design"
+          ],
+          "h2": [],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 14,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\services-design-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\services-design-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\services-design-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-interactive",
+      "route": "/interactive",
+      "url": "http://127.0.0.1:50617/interactive",
+      "page_type": "other",
+      "title": "Interactive Demo — Northstar Studio",
+      "discovery_status": "confirmed",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "interactive-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/interactive",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\interactive-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "interactive-hero-2",
+          "name": "Hero Section",
+          "section_type": "hero",
+          "order": 2,
+          "purpose": "Introduce the page value proposition and primary CTA",
+          "heading": "Interactive Controls",
+          "subheading": null,
+          "content_summary": "Interactive Controls Tab One Tab Two Panel 1 content Panel 2 content",
+          "descriptions": [],
+          "elements": [
+            "Heading",
+            "CTA"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Tab One",
+              "href": null,
+              "style_hint": "button"
+            },
+            {
+              "label": "Tab Two",
+              "href": null,
+              "style_hint": "button"
+            }
+          ],
+          "ui_components": [
+            "Tabs",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Tab One",
+            "button:Tab Two"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/interactive",
+            "selector": "#tabs-demo",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\interactive-desktop.png",
+            "snippet": "Interactive Controls Tab One Tab Two Panel 1 content Panel 2 content",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "interactive-faq-3",
+          "name": "FAQ Section",
+          "section_type": "faq",
+          "order": 3,
+          "purpose": "Answer frequently asked questions",
+          "heading": "Frequently Asked Questions",
+          "subheading": null,
+          "content_summary": "Typically 4 to 8 weeks.",
+          "descriptions": [
+            "Typically 4 to 8 weeks."
+          ],
+          "elements": [
+            "Heading",
+            "Description",
+            "CTA"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "More Info",
+              "href": null,
+              "style_hint": "button"
+            }
+          ],
+          "ui_components": [
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "details:How long does a redesign take? Typica...",
+            "button:More Info"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/interactive",
+            "selector": "#faq",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\interactive-desktop.png",
+            "snippet": "Frequently Asked Questions How long does a redesign take? Typically 4 to 8 weeks. More Info",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "interactive-footer-4",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 4,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/interactive",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\interactive-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "Interactive Demo — Northstar Studio",
+        "meta_description": null,
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "Interactive Controls"
+          ],
+          "h2": [
+            "Frequently Asked Questions"
+          ],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 12,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\interactive-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\interactive-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\interactive-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-spa",
+      "route": "/spa",
+      "url": "http://127.0.0.1:50617/spa",
+      "page_type": "other",
+      "title": "SPA Route — Northstar Studio",
+      "discovery_status": "confirmed",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "spa-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/spa",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\spa-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "spa-hero-2",
+          "name": "Hero Section",
+          "section_type": "hero",
+          "order": 2,
+          "purpose": "Introduce the page value proposition and primary CTA",
+          "heading": "Client-Rendered Dashboard",
+          "subheading": null,
+          "content_summary": "Injected by JS.",
+          "descriptions": [
+            "Injected by JS."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/spa",
+            "selector": "#spa-hero",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\spa-desktop.png",
+            "snippet": "Client-Rendered Dashboard Injected by JS. SPA Child Page",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "spa-footer-3",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 3,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/spa",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\spa-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "SPA Route — Northstar Studio",
+        "meta_description": null,
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "Client-Rendered Dashboard"
+          ],
+          "h2": [],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 13,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\spa-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\spa-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\spa-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-contact",
+      "route": "/contact",
+      "url": "http://127.0.0.1:50617/contact",
+      "page_type": "contact_page",
+      "title": "Contact — Northstar Studio",
+      "discovery_status": "confirmed",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "contact-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/contact",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\contact-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "contact-contact-2",
+          "name": "Contact Section",
+          "section_type": "contact",
+          "order": 2,
+          "purpose": "Provide contact details or inquiry form",
+          "heading": "Contact Us",
+          "subheading": null,
+          "content_summary": "Contact Us Send Message",
+          "descriptions": [],
+          "elements": [
+            "Heading",
+            "CTA",
+            "Form"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Send Message",
+              "href": null,
+              "style_hint": "button"
+            }
+          ],
+          "ui_components": [
+            "Form",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "input:name",
+            "input:email",
+            "button:Send Message"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/contact",
+            "selector": "#contact-form",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\contact-desktop.png",
+            "snippet": "Contact Us Send Message",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "contact-footer-3",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 3,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/contact",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\contact-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "Contact — Northstar Studio",
+        "meta_description": null,
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "Contact Us"
+          ],
+          "h2": [],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 12,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\contact-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\contact-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\contact-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-old-about",
+      "route": "/old-about",
+      "url": "http://127.0.0.1:50617/old-about",
+      "page_type": "about_page",
+      "title": "About Northstar Studio",
+      "discovery_status": "redirected",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "old-about-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/old-about",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "old-about-about-2",
+          "name": "About & Company Story",
+          "section_type": "about",
+          "order": 2,
+          "purpose": "Explain company background, story, or identity",
+          "heading": "About Northstar Studio",
+          "subheading": null,
+          "content_summary": "Founded in 2020 to help teams ship better web products.",
+          "descriptions": [
+            "Founded in 2020 to help teams ship better web products."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/old-about",
+            "selector": "#about-intro",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+            "snippet": "About Northstar Studio Founded in 2020 to help teams ship better web products.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "old-about-mission-3",
+          "name": "Mission & Vision",
+          "section_type": "mission",
+          "order": 3,
+          "purpose": "Communicate mission, vision, or core values",
+          "heading": "Our Mission & Vision",
+          "subheading": null,
+          "content_summary": "Clarity, speed, and accessibility first.",
+          "descriptions": [
+            "Clarity, speed, and accessibility first."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/old-about",
+            "selector": "#mission",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+            "snippet": "Our Mission & Vision Clarity, speed, and accessibility first.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "old-about-team-4",
+          "name": "Team & Leadership",
+          "section_type": "team",
+          "order": 4,
+          "purpose": "Introduce team members or leadership",
+          "heading": "Leadership Team",
+          "subheading": null,
+          "content_summary": "Meet the engineers and designers behind Northstar.",
+          "descriptions": [
+            "Meet the engineers and designers behind Northstar."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/old-about",
+            "selector": "#team",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+            "snippet": "Leadership Team Meet the engineers and designers behind Northstar.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "old-about-footer-5",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 5,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/old-about",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "About Northstar Studio",
+        "meta_description": "Learn about our team and mission.",
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "About Northstar Studio"
+          ],
+          "h2": [
+            "Our Mission & Vision",
+            "Leadership Team"
+          ],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 12,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\old-about-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\old-about-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\old-about-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "page-spa-child",
+      "route": "/spa-child",
+      "url": "http://127.0.0.1:50617/spa-child",
+      "page_type": "other",
+      "title": "SPA Child — Northstar Studio",
+      "discovery_status": "confirmed",
+      "analysis_status": "complete",
+      "http_status": 200,
+      "rendered_with_browser": true,
+      "sections": [
+        {
+          "id": "spa-child-header-1",
+          "name": "Site Header & Navigation",
+          "section_type": "header",
+          "order": 1,
+          "purpose": "Provide primary site navigation and branding",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+          "descriptions": [],
+          "elements": [
+            "CTA",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [
+            {
+              "label": "Menu",
+              "href": null,
+              "style_hint": "mobile-menu-btn"
+            }
+          ],
+          "ui_components": [
+            "NavigationMenu",
+            "Accordion",
+            "Button"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [
+            "button:Toggle Menu"
+          ],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/spa-child",
+            "selector": "header",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\spa-child-desktop.png",
+            "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "spa-child-hero-2",
+          "name": "Hero Section",
+          "section_type": "hero",
+          "order": 2,
+          "purpose": "Introduce the page value proposition and primary CTA",
+          "heading": "SPA Child Page",
+          "subheading": null,
+          "content_summary": "Discovered only via JS-rendered link.",
+          "descriptions": [
+            "Discovered only via JS-rendered link."
+          ],
+          "elements": [
+            "Heading",
+            "Description"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/spa-child",
+            "selector": "section",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\spa-child-desktop.png",
+            "snippet": "SPA Child Page Discovered only via JS-rendered link.",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        },
+        {
+          "id": "spa-child-footer-3",
+          "name": "Site Footer",
+          "section_type": "footer",
+          "order": 3,
+          "purpose": "Provide secondary navigation, legal links, and company info",
+          "heading": null,
+          "subheading": null,
+          "content_summary": "© 2026 Northstar Studio",
+          "descriptions": [
+            "© 2026 Northstar Studio"
+          ],
+          "elements": [
+            "Description",
+            "Navigation"
+          ],
+          "images_and_media": [],
+          "ctas": [],
+          "ui_components": [
+            "NavigationMenu"
+          ],
+          "layout_structure": "stacked_block",
+          "background_and_styling": null,
+          "interactive_elements": [],
+          "interactions": [],
+          "evidence": {
+            "source_url": "http://127.0.0.1:50617/spa-child",
+            "selector": "footer",
+            "screenshot": "examples\\sample-output\\visual-audit\\desktop\\spa-child-desktop.png",
+            "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+            "discovery_method": "browser_dom",
+            "verification_status": "observed",
+            "confidence": "high"
+          }
+        }
+      ],
+      "shared_components": [
+        "MainHeader",
+        "MainFooter"
+      ],
+      "seo": {
+        "title": "SPA Child — Northstar Studio",
+        "meta_description": null,
+        "canonical_url": null,
+        "headings": {
+          "h1": [
+            "SPA Child Page"
+          ],
+          "h2": [],
+          "h3": []
+        },
+        "open_graph": {},
+        "structured_data": [],
+        "image_alt_coverage": {
+          "total": 0,
+          "with_alt": 0,
+          "missing_alt": 0
+        },
+        "internal_links_count": 12,
+        "external_links_count": 1
+      },
+      "viewports": {
+        "desktop": {
+          "viewport": "desktop",
+          "width": 1440,
+          "height": 900,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 1440,
+          "inner_width": 1440,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\spa-child-desktop.png",
+          "error": null
+        },
+        "tablet": {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 768,
+          "inner_width": 768,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\spa-child-tablet.png",
+          "error": null
+        },
+        "mobile": {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "status": "passed",
+          "horizontal_overflow": false,
+          "scroll_width": 390,
+          "inner_width": 390,
+          "hidden_sections_count": 0,
+          "mobile_nav_detected": true,
+          "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\spa-child-mobile.png",
+          "error": null
+        }
+      },
+      "errors": []
+    }
+  ],
+  "navigation_map": {
+    "primary_navigation": [
+      {
+        "label": "Home",
+        "href": "http://127.0.0.1:50617/",
+        "in_dropdown": false
+      },
+      {
+        "label": "About",
+        "href": "http://127.0.0.1:50617/about",
+        "in_dropdown": false
+      },
+      {
+        "label": "Services",
+        "href": "http://127.0.0.1:50617/services",
+        "in_dropdown": true
+      },
+      {
+        "label": "UI Design",
+        "href": "http://127.0.0.1:50617/services/design",
+        "in_dropdown": true
+      },
+      {
+        "label": "Interactive",
+        "href": "http://127.0.0.1:50617/interactive",
+        "in_dropdown": false
+      },
+      {
+        "label": "SPA Route",
+        "href": "http://127.0.0.1:50617/spa",
+        "in_dropdown": false
+      },
+      {
+        "label": "Contact",
+        "href": "http://127.0.0.1:50617/contact",
+        "in_dropdown": false
+      },
+      {
+        "label": "External Docs",
+        "href": "https://external.example.org/docs",
+        "in_dropdown": false
+      }
+    ],
+    "footer_navigation": [
+      {
+        "label": "About Us",
+        "href": "http://127.0.0.1:50617/about"
+      },
+      {
+        "label": "Broken Link",
+        "href": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "label": "Legacy About",
+        "href": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "label": "About Tracking Query",
+        "href": "http://127.0.0.1:50617/about?ref=footer&utm_source=test"
+      },
+      {
+        "label": "About Summary Query",
+        "href": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "label": "Back to top",
+        "href": "http://127.0.0.1:50617/#top"
+      }
+    ],
+    "breadcrumbs": [
+      {
+        "page": "http://127.0.0.1:50617/services/design",
+        "trail": [
+          "Home",
+          "Services",
+          "UI Design"
+        ]
+      }
+    ],
+    "orphan_pages": [
+      "http://127.0.0.1:50617/orphan"
+    ],
+    "page_relationships": [
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/orphan",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/services/design",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/interactive",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa",
+        "to": "http://127.0.0.1:50617/spa-child"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/contact",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/old-about",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/about?view=summary",
+        "to": "http://127.0.0.1:50617/spa"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/about?view=summary"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/broken-link"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/contact"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/interactive"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/old-about"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/services"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/services/design"
+      },
+      {
+        "from": "http://127.0.0.1:50617/spa-child",
+        "to": "http://127.0.0.1:50617/spa"
+      }
+    ],
+    "inbound_counts": {
+      "http://127.0.0.1:50617/": 11,
+      "http://127.0.0.1:50617/about": 11,
+      "http://127.0.0.1:50617/services": 11,
+      "http://127.0.0.1:50617/services/design": 11,
+      "http://127.0.0.1:50617/interactive": 11,
+      "http://127.0.0.1:50617/spa": 11,
+      "http://127.0.0.1:50617/contact": 11,
+      "http://127.0.0.1:50617/broken-link": 11,
+      "http://127.0.0.1:50617/old-about": 11,
+      "http://127.0.0.1:50617/about?view=summary": 11,
+      "http://127.0.0.1:50617/spa-child": 1
+    }
+  },
+  "component_inventory": {
+    "components": [
+      {
+        "component": "Accordion",
+        "reuse_status": "visually_similar_unverified",
+        "pages_count": 10,
+        "pages": [
+          "/",
+          "/about",
+          "/contact",
+          "/interactive",
+          "/old-about",
+          "/orphan",
+          "/services",
+          "/services/design",
+          "/spa",
+          "/spa-child"
+        ],
+        "occurrences": [
+          {
+            "page": "/",
+            "section_id": "home-header-1"
+          },
+          {
+            "page": "/about",
+            "section_id": "about-header-1"
+          },
+          {
+            "page": "/orphan",
+            "section_id": "orphan-header-1"
+          },
+          {
+            "page": "/services",
+            "section_id": "services-header-1"
+          },
+          {
+            "page": "/services/design",
+            "section_id": "services-design-header-1"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-header-1"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-faq-3"
+          },
+          {
+            "page": "/spa",
+            "section_id": "spa-header-1"
+          },
+          {
+            "page": "/contact",
+            "section_id": "contact-header-1"
+          },
+          {
+            "page": "/old-about",
+            "section_id": "old-about-header-1"
+          },
+          {
+            "page": "/spa-child",
+            "section_id": "spa-child-header-1"
+          }
+        ]
+      },
+      {
+        "component": "Button",
+        "reuse_status": "visually_similar_unverified",
+        "pages_count": 10,
+        "pages": [
+          "/",
+          "/about",
+          "/contact",
+          "/interactive",
+          "/old-about",
+          "/orphan",
+          "/services",
+          "/services/design",
+          "/spa",
+          "/spa-child"
+        ],
+        "occurrences": [
+          {
+            "page": "/",
+            "section_id": "home-header-1"
+          },
+          {
+            "page": "/",
+            "section_id": "home-hero-2"
+          },
+          {
+            "page": "/about",
+            "section_id": "about-header-1"
+          },
+          {
+            "page": "/orphan",
+            "section_id": "orphan-header-1"
+          },
+          {
+            "page": "/services",
+            "section_id": "services-header-1"
+          },
+          {
+            "page": "/services/design",
+            "section_id": "services-design-header-1"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-header-1"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-hero-2"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-faq-3"
+          },
+          {
+            "page": "/spa",
+            "section_id": "spa-header-1"
+          },
+          {
+            "page": "/contact",
+            "section_id": "contact-header-1"
+          },
+          {
+            "page": "/contact",
+            "section_id": "contact-contact-2"
+          },
+          {
+            "page": "/old-about",
+            "section_id": "old-about-header-1"
+          },
+          {
+            "page": "/spa-child",
+            "section_id": "spa-child-header-1"
+          }
+        ]
+      },
+      {
+        "component": "Card",
+        "reuse_status": "single_page_occurrence",
+        "pages_count": 1,
+        "pages": [
+          "/"
+        ],
+        "occurrences": [
+          {
+            "page": "/",
+            "section_id": "home-features-3"
+          }
+        ]
+      },
+      {
+        "component": "Form",
+        "reuse_status": "single_page_occurrence",
+        "pages_count": 1,
+        "pages": [
+          "/contact"
+        ],
+        "occurrences": [
+          {
+            "page": "/contact",
+            "section_id": "contact-contact-2"
+          }
+        ]
+      },
+      {
+        "component": "MainFooter",
+        "reuse_status": "confirmed_structural_landmark_reuse",
+        "pages_count": 10,
+        "pages": [
+          "/",
+          "/about",
+          "/contact",
+          "/interactive",
+          "/old-about",
+          "/orphan",
+          "/services",
+          "/services/design",
+          "/spa",
+          "/spa-child"
+        ],
+        "occurrences": [
+          {
+            "page": "/",
+            "section_id": "home-footer-5"
+          },
+          {
+            "page": "/about",
+            "section_id": "about-footer-5"
+          },
+          {
+            "page": "/orphan",
+            "section_id": "orphan-footer-3"
+          },
+          {
+            "page": "/services",
+            "section_id": "services-footer-3"
+          },
+          {
+            "page": "/services/design",
+            "section_id": "services-design-footer-4"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-footer-4"
+          },
+          {
+            "page": "/spa",
+            "section_id": "spa-footer-3"
+          },
+          {
+            "page": "/contact",
+            "section_id": "contact-footer-3"
+          },
+          {
+            "page": "/old-about",
+            "section_id": "old-about-footer-5"
+          },
+          {
+            "page": "/spa-child",
+            "section_id": "spa-child-footer-3"
+          }
+        ]
+      },
+      {
+        "component": "MainHeader",
+        "reuse_status": "confirmed_structural_landmark_reuse",
+        "pages_count": 10,
+        "pages": [
+          "/",
+          "/about",
+          "/contact",
+          "/interactive",
+          "/old-about",
+          "/orphan",
+          "/services",
+          "/services/design",
+          "/spa",
+          "/spa-child"
+        ],
+        "occurrences": [
+          {
+            "page": "/",
+            "section_id": "home-header-1"
+          },
+          {
+            "page": "/about",
+            "section_id": "about-header-1"
+          },
+          {
+            "page": "/orphan",
+            "section_id": "orphan-header-1"
+          },
+          {
+            "page": "/services",
+            "section_id": "services-header-1"
+          },
+          {
+            "page": "/services/design",
+            "section_id": "services-design-header-1"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-header-1"
+          },
+          {
+            "page": "/spa",
+            "section_id": "spa-header-1"
+          },
+          {
+            "page": "/contact",
+            "section_id": "contact-header-1"
+          },
+          {
+            "page": "/old-about",
+            "section_id": "old-about-header-1"
+          },
+          {
+            "page": "/spa-child",
+            "section_id": "spa-child-header-1"
+          }
+        ]
+      },
+      {
+        "component": "NavigationMenu",
+        "reuse_status": "visually_similar_unverified",
+        "pages_count": 10,
+        "pages": [
+          "/",
+          "/about",
+          "/contact",
+          "/interactive",
+          "/old-about",
+          "/orphan",
+          "/services",
+          "/services/design",
+          "/spa",
+          "/spa-child"
+        ],
+        "occurrences": [
+          {
+            "page": "/",
+            "section_id": "home-header-1"
+          },
+          {
+            "page": "/",
+            "section_id": "home-footer-5"
+          },
+          {
+            "page": "/about",
+            "section_id": "about-header-1"
+          },
+          {
+            "page": "/about",
+            "section_id": "about-footer-5"
+          },
+          {
+            "page": "/orphan",
+            "section_id": "orphan-header-1"
+          },
+          {
+            "page": "/orphan",
+            "section_id": "orphan-footer-3"
+          },
+          {
+            "page": "/services",
+            "section_id": "services-header-1"
+          },
+          {
+            "page": "/services",
+            "section_id": "services-footer-3"
+          },
+          {
+            "page": "/services/design",
+            "section_id": "services-design-header-1"
+          },
+          {
+            "page": "/services/design",
+            "section_id": "services-design-footer-4"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-header-1"
+          },
+          {
+            "page": "/interactive",
+            "section_id": "interactive-footer-4"
+          },
+          {
+            "page": "/spa",
+            "section_id": "spa-header-1"
+          },
+          {
+            "page": "/spa",
+            "section_id": "spa-footer-3"
+          },
+          {
+            "page": "/contact",
+            "section_id": "contact-header-1"
+          },
+          {
+            "page": "/contact",
+            "section_id": "contact-footer-3"
+          },
+          {
+            "page": "/old-about",
+            "section_id": "old-about-header-1"
+          },
+          {
+            "page": "/old-about",
+            "section_id": "old-about-footer-5"
+          },
+          {
+            "page": "/spa-child",
+            "section_id": "spa-child-header-1"
+          },
+          {
+            "page": "/spa-child",
+            "section_id": "spa-child-footer-3"
+          }
+        ]
+      },
+      {
+        "component": "Tabs",
+        "reuse_status": "single_page_occurrence",
+        "pages_count": 1,
+        "pages": [
+          "/interactive"
+        ],
+        "occurrences": [
+          {
+            "page": "/interactive",
+            "section_id": "interactive-hero-2"
+          }
+        ]
+      }
+    ]
+  },
+  "design_system": {
+    "measurement_method": "computed_style",
+    "note": "Measured from rendered DOM via window.getComputedStyle in headless Chromium.",
+    "colors": {
+      "background_colors": [
+        "rgb(255, 255, 255)"
+      ],
+      "text_colors": [
+        "rgb(31, 41, 55)"
+      ],
+      "accent_and_cta_colors": [
+        "rgb(240, 240, 240)",
+        "rgb(37, 99, 235)"
+      ]
+    },
+    "typography": {
+      "font_families": [
+        "Arial, sans-serif"
+      ],
+      "body_text": {
+        "font_family": "Arial, sans-serif",
+        "font_size": "16px",
+        "font_weight": "400",
+        "line_height": "normal",
+        "color": "rgb(31, 41, 55)",
+        "background_color": "rgb(255, 255, 255)"
+      },
+      "heading_hierarchy": {
+        "h1": {
+          "font_family": "Arial, sans-serif",
+          "font_size": "32px",
+          "font_weight": "700",
+          "line_height": "normal",
+          "color": "rgb(31, 41, 55)"
+        },
+        "h2": {
+          "font_family": "Arial, sans-serif",
+          "font_size": "24px",
+          "font_weight": "700",
+          "line_height": "normal",
+          "color": "rgb(31, 41, 55)"
+        },
+        "h3": {
+          "font_family": "Arial, sans-serif",
+          "font_size": "18.72px",
+          "font_weight": "700",
+          "line_height": "normal",
+          "color": "rgb(31, 41, 55)"
+        }
+      }
+    },
+    "radii": [
+      "6px"
+    ],
+    "shadows": [],
+    "layout": {
+      "container_widths": [
+        "1120px"
+      ],
+      "grid_systems_detected": [
+        "grid"
+      ]
+    },
+    "buttons": [
+      {
+        "background_color": "rgb(240, 240, 240)",
+        "color": "rgb(0, 0, 0)",
+        "border_radius": "0px",
+        "font_size": "13.3333px",
+        "font_weight": "400"
+      },
+      {
+        "background_color": "rgb(37, 99, 235)",
+        "color": "rgb(255, 255, 255)",
+        "border_radius": "6px",
+        "font_size": "16px",
+        "font_weight": "400"
+      },
+      {
+        "background_color": "rgb(240, 240, 240)",
+        "color": "rgb(0, 0, 0)",
+        "border_radius": "0px",
+        "font_size": "13.3333px",
+        "font_weight": "400"
+      },
+      {
+        "background_color": "rgb(240, 240, 240)",
+        "color": "rgb(0, 0, 0)",
+        "border_radius": "0px",
+        "font_size": "13.3333px",
+        "font_weight": "400"
+      },
+      {
+        "background_color": "rgb(240, 240, 240)",
+        "color": "rgb(0, 0, 0)",
+        "border_radius": "0px",
+        "font_size": "13.3333px",
+        "font_weight": "400"
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "id": "home-btn-1",
+      "element_name": "Menu",
+      "element_type": "button",
+      "page": "/",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Detected button element (static inspection only)",
+      "destination_or_state": null,
+      "verified": false,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/",
+        "selector": "button",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "static_html",
+        "verification_status": "unverified_static_only",
+        "confidence": "low"
+      }
+    },
+    {
+      "id": "about-btn-1",
+      "element_name": "Menu",
+      "element_type": "button",
+      "page": "/about",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Detected button element (static inspection only)",
+      "destination_or_state": null,
+      "verified": false,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/about",
+        "selector": "button",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "static_html",
+        "verification_status": "unverified_static_only",
+        "confidence": "low"
+      }
+    },
+    {
+      "id": "orphan-btn-1",
+      "element_name": "Menu",
+      "element_type": "button",
+      "page": "/orphan",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Detected button element (static inspection only)",
+      "destination_or_state": null,
+      "verified": false,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/orphan",
+        "selector": "button",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "static_html",
+        "verification_status": "unverified_static_only",
+        "confidence": "low"
+      }
+    },
+    {
+      "id": "services-btn-1",
+      "element_name": "Menu",
+      "element_type": "button",
+      "page": "/services",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Detected button element (static inspection only)",
+      "destination_or_state": null,
+      "verified": false,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/services",
+        "selector": "button",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "static_html",
+        "verification_status": "unverified_static_only",
+        "confidence": "low"
+      }
+    },
+    {
+      "id": "services-design-btn-1",
+      "element_name": "Menu",
+      "element_type": "button",
+      "page": "/services/design",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Detected button element (static inspection only)",
+      "destination_or_state": null,
+      "verified": false,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/services/design",
+        "selector": "button",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "static_html",
+        "verification_status": "unverified_static_only",
+        "confidence": "low"
+      }
+    },
+    {
+      "id": "interactive-tab-1",
+      "element_name": "Tab One",
+      "element_type": "tab",
+      "page": "/interactive",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Tab clicked (aria-selected: true -> true)",
+      "destination_or_state": "panel:panel-1",
+      "verified": true,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/interactive",
+        "selector": "[role='tab']:nth-of-type(1)",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "browser_interaction",
+        "verification_status": "verified",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "interactive-tab-2",
+      "element_name": "Tab Two",
+      "element_type": "tab",
+      "page": "/interactive",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Tab clicked (aria-selected: false -> true)",
+      "destination_or_state": "panel:panel-2",
+      "verified": true,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/interactive",
+        "selector": "[role='tab']:nth-of-type(2)",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "browser_interaction",
+        "verification_status": "verified",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "interactive-acc-2",
+      "element_name": "How long does a redesign take?",
+      "element_type": "accordion_or_toggle",
+      "page": "/interactive",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Toggled disclosure/menu (aria-expanded: None -> None)",
+      "destination_or_state": "expanded=None",
+      "verified": true,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/interactive",
+        "selector": "details > summary, button[aria-expanded]",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "browser_interaction",
+        "verification_status": "verified",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "interactive-acc-3",
+      "element_name": "More Info",
+      "element_type": "accordion_or_toggle",
+      "page": "/interactive",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Toggled disclosure/menu (aria-expanded: false -> true)",
+      "destination_or_state": "expanded=true",
+      "verified": true,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/interactive",
+        "selector": "details > summary, button[aria-expanded]",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "browser_interaction",
+        "verification_status": "verified",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "spa-btn-1",
+      "element_name": "Menu",
+      "element_type": "button",
+      "page": "/spa",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Detected button element (static inspection only)",
+      "destination_or_state": null,
+      "verified": false,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/spa",
+        "selector": "button",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "static_html",
+        "verification_status": "unverified_static_only",
+        "confidence": "low"
+      }
+    },
+    {
+      "id": "contact-form-1",
+      "element_name": "inquiry-form",
+      "element_type": "form",
+      "page": "/contact",
+      "section": null,
+      "trigger": "submit (not executed for safety)",
+      "observed_behavior": "Inspected form with 2 fields: name(text,required), email(email,required)",
+      "destination_or_state": "/submit-contact",
+      "verified": true,
+      "safety_skipped": true,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/contact",
+        "selector": "#inquiry-form",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "browser_dom",
+        "verification_status": "inspected_without_submit",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "old-about-btn-1",
+      "element_name": "Menu",
+      "element_type": "button",
+      "page": "/old-about",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Detected button element (static inspection only)",
+      "destination_or_state": null,
+      "verified": false,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/old-about",
+        "selector": "button",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "static_html",
+        "verification_status": "unverified_static_only",
+        "confidence": "low"
+      }
+    },
+    {
+      "id": "spa-child-btn-1",
+      "element_name": "Menu",
+      "element_type": "button",
+      "page": "/spa-child",
+      "section": null,
+      "trigger": "click",
+      "observed_behavior": "Detected button element (static inspection only)",
+      "destination_or_state": null,
+      "verified": false,
+      "safety_skipped": false,
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/spa-child",
+        "selector": "button",
+        "screenshot": null,
+        "snippet": null,
+        "discovery_method": "static_html",
+        "verification_status": "unverified_static_only",
+        "confidence": "low"
+      }
+    }
+  ],
+  "redesign_intelligence": {
+    "observed_facts": [
+      "Discovered 23 route entries; analyzed 10 pages (failed: 1, skipped: 0, redirects: 1, duplicates: 1).",
+      "Design system extracted via computed_style."
+    ],
+    "evidence_supported_problems": [
+      "Found 1 broken internal route(s): /broken-link.",
+      "Found 1 orphan route(s) in sitemap with no inbound internal links: /orphan."
+    ],
+    "suggested_improvements": [
+      "Fix or redirect broken internal routes before/during redesign to preserve link equity.",
+      "Integrate orphan pages into primary/footer navigation or deprecate them intentionally.",
+      "Consolidate repeated UI patterns (Accordion, Button, NavigationMenu) into a shared component library."
+    ],
+    "unverified_assumptions": [
+      "Components (Accordion, Button, NavigationMenu) appear across multiple pages, but underlying code reuse cannot be verified from rendered DOM alone."
+    ]
+  },
+  "limitations": []
+}

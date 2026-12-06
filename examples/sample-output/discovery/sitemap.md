@@ -1,0 +1,25 @@
+# Sitemap — http://127.0.0.1:50617/
+
+- `/` [confirmed] — Northstar Studio — Home
+- `/about` [confirmed] — About Northstar Studio
+- `/orphan` [orphan] — Orphan Page
+- `/services` [confirmed] — Services — Northstar Studio
+- `/services/design` [confirmed] — UI Design — Northstar Studio
+- `/interactive` [confirmed] — Interactive Demo — Northstar Studio
+- `/spa` [confirmed] — SPA Route — Northstar Studio
+- `/contact` [confirmed] — Contact — Northstar Studio
+- `/broken-link` [broken]
+- `/old-about` [redirected] — About Northstar Studio
+- `/about?view=summary` [query_variation] — About Northstar Studio
+- `/spa-child` [confirmed] — SPA Child — Northstar Studio
+- `/#top` [anchor]
+- `/about#top` [anchor]
+- `/orphan#top` [anchor]
+- `/services#top` [anchor]
+- `/services/design#top` [anchor]
+- `/interactive#top` [anchor]
+- `/spa#top` [anchor]
+- `/contact#top` [anchor]
+- `/old-about#top` [anchor]
+- `/about?view=summary#top` [anchor]
+- `/spa-child#top` [anchor]

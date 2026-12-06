@@ -1,0 +1,283 @@
+{
+  "id": "page-home",
+  "route": "/",
+  "url": "http://127.0.0.1:50617/",
+  "page_type": "landing_page",
+  "title": "Northstar Studio — Home",
+  "discovery_status": "confirmed",
+  "analysis_status": "complete",
+  "http_status": 200,
+  "rendered_with_browser": true,
+  "sections": [
+    {
+      "id": "home-header-1",
+      "name": "Site Header & Navigation",
+      "section_type": "header",
+      "order": 1,
+      "purpose": "Provide primary site navigation and branding",
+      "heading": null,
+      "subheading": null,
+      "content_summary": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+      "descriptions": [],
+      "elements": [
+        "CTA",
+        "Navigation"
+      ],
+      "images_and_media": [],
+      "ctas": [
+        {
+          "label": "Menu",
+          "href": null,
+          "style_hint": "mobile-menu-btn"
+        }
+      ],
+      "ui_components": [
+        "NavigationMenu",
+        "Accordion",
+        "Button"
+      ],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [
+        "button:Toggle Menu"
+      ],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/",
+        "selector": "header",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+        "snippet": "Menu Home About Services UI Design Interactive SPA Route Contact External Docs",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "home-hero-2",
+      "name": "Hero Section",
+      "section_type": "hero",
+      "order": 2,
+      "purpose": "Introduce the page value proposition and primary CTA",
+      "heading": "Design Systems Built to Scale",
+      "subheading": null,
+      "content_summary": "We craft accessible, fast web applications.",
+      "descriptions": [
+        "We craft accessible, fast web applications."
+      ],
+      "elements": [
+        "Heading",
+        "Description",
+        "CTA",
+        "Media"
+      ],
+      "images_and_media": [
+        {
+          "type": "image",
+          "src": "/logo.png",
+          "alt": "Northstar Studio Logo"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Start a Project",
+          "href": "/contact",
+          "style_hint": "btn"
+        }
+      ],
+      "ui_components": [
+        "Button"
+      ],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/",
+        "selector": "#hero",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+        "snippet": "Design Systems Built to Scale We craft accessible, fast web applications. Start a Project",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "home-features-3",
+      "name": "Features Section",
+      "section_type": "features",
+      "order": 3,
+      "purpose": "Highlight product or platform capabilities",
+      "heading": "Core Capabilities",
+      "subheading": "Architecture",
+      "content_summary": "Modular frontends.",
+      "descriptions": [
+        "Modular frontends.",
+        "Sub-second loads."
+      ],
+      "elements": [
+        "Heading",
+        "Subheading",
+        "Description"
+      ],
+      "images_and_media": [],
+      "ctas": [],
+      "ui_components": [
+        "Card"
+      ],
+      "layout_structure": "grid",
+      "background_and_styling": null,
+      "interactive_elements": [],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/",
+        "selector": "#features",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+        "snippet": "Core Capabilities Architecture Modular frontends. Performance Sub-second loads.",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "home-custom-4",
+      "name": "Content Section 4",
+      "section_type": "custom",
+      "order": 4,
+      "purpose": "Present page content block",
+      "heading": null,
+      "subheading": null,
+      "content_summary": "An unnamed highlight block without a section tag or heading.",
+      "descriptions": [
+        "An unnamed highlight block without a section tag or heading."
+      ],
+      "elements": [
+        "Description"
+      ],
+      "images_and_media": [],
+      "ctas": [],
+      "ui_components": [],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/",
+        "selector": "div",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+        "snippet": "An unnamed highlight block without a section tag or heading.",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "home-footer-5",
+      "name": "Site Footer",
+      "section_type": "footer",
+      "order": 5,
+      "purpose": "Provide secondary navigation, legal links, and company info",
+      "heading": null,
+      "subheading": null,
+      "content_summary": "© 2026 Northstar Studio",
+      "descriptions": [
+        "© 2026 Northstar Studio"
+      ],
+      "elements": [
+        "Description",
+        "Navigation"
+      ],
+      "images_and_media": [],
+      "ctas": [],
+      "ui_components": [
+        "NavigationMenu"
+      ],
+      "layout_structure": "stacked_block",
+      "background_and_styling": null,
+      "interactive_elements": [],
+      "interactions": [],
+      "evidence": {
+        "source_url": "http://127.0.0.1:50617/",
+        "selector": "footer",
+        "screenshot": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+        "snippet": "About Us Broken Link Legacy About About Tracking Query About Summary Query Back to top © 2026 Northstar Studio",
+        "discovery_method": "browser_dom",
+        "verification_status": "observed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "shared_components": [
+    "MainHeader",
+    "MainFooter"
+  ],
+  "seo": {
+    "title": "Northstar Studio — Home",
+    "meta_description": "Product design and engineering studio.",
+    "canonical_url": "http://127.0.0.1:50617/",
+    "headings": {
+      "h1": [
+        "Design Systems Built to Scale"
+      ],
+      "h2": [
+        "Core Capabilities"
+      ],
+      "h3": [
+        "Architecture",
+        "Performance"
+      ]
+    },
+    "open_graph": {
+      "og:title": "Northstar Studio"
+    },
+    "structured_data": [],
+    "image_alt_coverage": {
+      "total": 1,
+      "with_alt": 1,
+      "missing_alt": 0
+    },
+    "internal_links_count": 13,
+    "external_links_count": 1
+  },
+  "viewports": {
+    "desktop": {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "status": "passed",
+      "horizontal_overflow": false,
+      "scroll_width": 1440,
+      "inner_width": 1440,
+      "hidden_sections_count": 0,
+      "mobile_nav_detected": true,
+      "screenshot_path": "examples\\sample-output\\visual-audit\\desktop\\home-desktop.png",
+      "error": null
+    },
+    "tablet": {
+      "viewport": "tablet",
+      "width": 768,
+      "height": 1024,
+      "status": "passed",
+      "horizontal_overflow": false,
+      "scroll_width": 768,
+      "inner_width": 768,
+      "hidden_sections_count": 0,
+      "mobile_nav_detected": true,
+      "screenshot_path": "examples\\sample-output\\visual-audit\\tablet\\home-tablet.png",
+      "error": null
+    },
+    "mobile": {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "status": "passed",
+      "horizontal_overflow": false,
+      "scroll_width": 390,
+      "inner_width": 390,
+      "hidden_sections_count": 0,
+      "mobile_nav_detected": true,
+      "screenshot_path": "examples\\sample-output\\visual-audit\\mobile\\home-mobile.png",
+      "error": null
+    }
+  },
+  "errors": []
+}

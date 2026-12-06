@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webatlas.dev/schemas/interaction.schema.json",
+  "title": "WebAtlasInteraction",
+  "type": "object",
+  "required": [
+    "id",
+    "element_name",
+    "element_type",
+    "page",
+    "trigger",
+    "observed_behavior",
+    "verified",
+    "evidence"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "element_name": { "type": "string" },
+    "element_type": { "type": "string" },
+    "page": { "type": "string" },
+    "section": { "type": ["string", "null"] },
+    "trigger": { "type": "string" },
+    "observed_behavior": { "type": "string" },
+    "destination_or_state": { "type": ["string", "null"] },
+    "verified": { "type": "boolean" },
+    "safety_skipped": { "type": "boolean" },
+    "evidence": {
+      "type": "object",
+      "required": ["discovery_method", "verification_status", "confidence"],
+      "properties": {
+        "source_url": { "type": ["string", "null"] },
+        "selector": { "type": ["string", "null"] },
+        "screenshot": { "type": ["string", "null"] },
+        "discovery_method": { "type": "string" },
+        "verification_status": { "type": "string" },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+      }
+    }
+  }
+}

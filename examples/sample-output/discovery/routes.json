@@ -1,0 +1,586 @@
+[
+  {
+    "id": "route-home",
+    "url": "http://127.0.0.1:50617/",
+    "normalized_path": "/",
+    "canonical_url": "http://127.0.0.1:50617/",
+    "discovery_status": "confirmed",
+    "discovery_methods": [
+      "seed_url",
+      "navigation_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 0,
+    "page_type": "landing_page",
+    "title": "Northstar Studio — Home",
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/spa-child"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-about",
+    "url": "http://127.0.0.1:50617/about",
+    "normalized_path": "/about",
+    "canonical_url": null,
+    "discovery_status": "confirmed",
+    "discovery_methods": [
+      "sitemap_xml",
+      "navigation_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": "about_page",
+    "title": "About Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/spa-child"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-orphan",
+    "url": "http://127.0.0.1:50617/orphan",
+    "normalized_path": "/orphan",
+    "canonical_url": null,
+    "discovery_status": "orphan",
+    "discovery_methods": [
+      "sitemap_xml"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": "other",
+    "title": "Orphan Page",
+    "source_urls": [],
+    "notes": "Found in sitemap.xml with no inbound internal links"
+  },
+  {
+    "id": "route-services",
+    "url": "http://127.0.0.1:50617/services",
+    "normalized_path": "/services",
+    "canonical_url": null,
+    "discovery_status": "confirmed",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": "service_listing",
+    "title": "Services — Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/spa-child"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-services-design",
+    "url": "http://127.0.0.1:50617/services/design",
+    "normalized_path": "/services/design",
+    "canonical_url": null,
+    "discovery_status": "confirmed",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": "service_detail",
+    "title": "UI Design — Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/spa-child"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-interactive",
+    "url": "http://127.0.0.1:50617/interactive",
+    "normalized_path": "/interactive",
+    "canonical_url": null,
+    "discovery_status": "confirmed",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": "other",
+    "title": "Interactive Demo — Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/spa-child"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-spa",
+    "url": "http://127.0.0.1:50617/spa",
+    "normalized_path": "/spa",
+    "canonical_url": null,
+    "discovery_status": "confirmed",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": "other",
+    "title": "SPA Route — Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa-child"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-contact",
+    "url": "http://127.0.0.1:50617/contact",
+    "normalized_path": "/contact",
+    "canonical_url": null,
+    "discovery_status": "confirmed",
+    "discovery_methods": [
+      "navigation_link",
+      "internal_anchor_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": "contact_page",
+    "title": "Contact — Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/contact",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/spa-child"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-broken-link",
+    "url": "http://127.0.0.1:50617/broken-link",
+    "normalized_path": "/broken-link",
+    "canonical_url": null,
+    "discovery_status": "broken",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": 404,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa-child",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact"
+    ],
+    "notes": "HTTP 404"
+  },
+  {
+    "id": "route-old-about",
+    "url": "http://127.0.0.1:50617/old-about",
+    "normalized_path": "/old-about",
+    "canonical_url": null,
+    "discovery_status": "redirected",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": 200,
+    "redirect_target": "http://127.0.0.1:50617/about",
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": "about_page",
+    "title": "About Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/old-about",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa-child",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-about--view-summary",
+    "url": "http://127.0.0.1:50617/about?view=summary",
+    "normalized_path": "/about?view=summary",
+    "canonical_url": null,
+    "discovery_status": "query_variation",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": "http://127.0.0.1:50617/about",
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": "About Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/",
+      "http://127.0.0.1:50617/about?view=summary",
+      "http://127.0.0.1:50617/about",
+      "http://127.0.0.1:50617/orphan",
+      "http://127.0.0.1:50617/services",
+      "http://127.0.0.1:50617/services/design",
+      "http://127.0.0.1:50617/interactive",
+      "http://127.0.0.1:50617/spa-child",
+      "http://127.0.0.1:50617/spa",
+      "http://127.0.0.1:50617/contact",
+      "http://127.0.0.1:50617/old-about"
+    ],
+    "notes": null
+  },
+  {
+    "id": "route-spa-child",
+    "url": "http://127.0.0.1:50617/spa-child",
+    "normalized_path": "/spa-child",
+    "canonical_url": null,
+    "discovery_status": "confirmed",
+    "discovery_methods": [
+      "internal_anchor_link"
+    ],
+    "http_status": 200,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 2,
+    "page_type": "other",
+    "title": "SPA Child — Northstar Studio",
+    "source_urls": [
+      "http://127.0.0.1:50617/spa"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-home-top",
+    "url": "http://127.0.0.1:50617/#top",
+    "normalized_path": "/#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 0,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-about-top",
+    "url": "http://127.0.0.1:50617/about#top",
+    "normalized_path": "/about#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/about"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-orphan-top",
+    "url": "http://127.0.0.1:50617/orphan#top",
+    "normalized_path": "/orphan#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/orphan"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-services-top",
+    "url": "http://127.0.0.1:50617/services#top",
+    "normalized_path": "/services#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/services"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-services-design-top",
+    "url": "http://127.0.0.1:50617/services/design#top",
+    "normalized_path": "/services/design#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/services/design"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-interactive-top",
+    "url": "http://127.0.0.1:50617/interactive#top",
+    "normalized_path": "/interactive#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/interactive"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-spa-top",
+    "url": "http://127.0.0.1:50617/spa#top",
+    "normalized_path": "/spa#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/spa"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-contact-top",
+    "url": "http://127.0.0.1:50617/contact#top",
+    "normalized_path": "/contact#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/contact"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-old-about-top",
+    "url": "http://127.0.0.1:50617/old-about#top",
+    "normalized_path": "/old-about#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/old-about"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-about--view-summary-top",
+    "url": "http://127.0.0.1:50617/about?view=summary#top",
+    "normalized_path": "/about?view=summary#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 1,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/about?view=summary"
+    ],
+    "notes": null
+  },
+  {
+    "id": "anchor-spa-child-top",
+    "url": "http://127.0.0.1:50617/spa-child#top",
+    "normalized_path": "/spa-child#top",
+    "canonical_url": null,
+    "discovery_status": "anchor",
+    "discovery_methods": [
+      "navigation_link"
+    ],
+    "http_status": null,
+    "redirect_target": null,
+    "duplicate_of": null,
+    "pattern": null,
+    "depth": 2,
+    "page_type": null,
+    "title": null,
+    "source_urls": [
+      "http://127.0.0.1:50617/spa-child"
+    ],
+    "notes": null
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webatlas.dev/schemas/page.schema.json",
+  "title": "WebAtlasPage",
+  "type": "object",
+  "required": [
+    "id",
+    "route",
+    "url",
+    "page_type",
+    "discovery_status",
+    "analysis_status",
+    "sections",
+    "shared_components",
+    "seo"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "route": { "type": "string" },
+    "url": { "type": "string" },
+    "page_type": { "type": "string" },
+    "title": { "type": ["string", "null"] },
+    "discovery_status": { "type": "string" },
+    "analysis_status": {
+      "type": "string",
+      "enum": ["complete", "partial", "failed", "skipped"]
+    },
+    "http_status": { "type": ["integer", "null"] },
+    "rendered_with_browser": { "type": "boolean" },
+    "sections": {
+      "type": "array",
+      "items": { "$ref": "section.schema.json" }
+    },
+    "shared_components": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "title": { "type": ["string", "null"] },
+        "meta_description": { "type": ["string", "null"] },
+        "canonical_url": { "type": ["string", "null"] },
+        "headings": {
+          "type": "object",
+          "properties": {
+            "h1": { "type": "array", "items": { "type": "string" } },
+            "h2": { "type": "array", "items": { "type": "string" } },
+            "h3": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "open_graph": { "type": "object" },
+        "structured_data": { "type": "array" },
+        "image_alt_coverage": { "type": "object" },
+        "internal_links_count": { "type": "integer" },
+        "external_links_count": { "type": "integer" }
+      }
+    },
+    "viewports": {
+      "type": "object"
+    },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

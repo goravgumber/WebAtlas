@@ -1,0 +1,130 @@
+{
+  "navigation_flows": [
+    {
+      "label": "Home",
+      "href": "http://127.0.0.1:50617/",
+      "in_dropdown": false
+    },
+    {
+      "label": "About",
+      "href": "http://127.0.0.1:50617/about",
+      "in_dropdown": false
+    },
+    {
+      "label": "Services",
+      "href": "http://127.0.0.1:50617/services",
+      "in_dropdown": true
+    },
+    {
+      "label": "UI Design",
+      "href": "http://127.0.0.1:50617/services/design",
+      "in_dropdown": true
+    },
+    {
+      "label": "Interactive",
+      "href": "http://127.0.0.1:50617/interactive",
+      "in_dropdown": false
+    },
+    {
+      "label": "SPA Route",
+      "href": "http://127.0.0.1:50617/spa",
+      "in_dropdown": false
+    },
+    {
+      "label": "Contact",
+      "href": "http://127.0.0.1:50617/contact",
+      "in_dropdown": false
+    },
+    {
+      "label": "External Docs",
+      "href": "https://external.example.org/docs",
+      "in_dropdown": false
+    }
+  ],
+  "interactive_transitions": [
+    {
+      "page": "/",
+      "element": "Menu",
+      "trigger": "click",
+      "result": null,
+      "verified": false
+    },
+    {
+      "page": "/about",
+      "element": "Menu",
+      "trigger": "click",
+      "result": null,
+      "verified": false
+    },
+    {
+      "page": "/orphan",
+      "element": "Menu",
+      "trigger": "click",
+      "result": null,
+      "verified": false
+    },
+    {
+      "page": "/services",
+      "element": "Menu",
+      "trigger": "click",
+      "result": null,
+      "verified": false
+    },
+    {
+      "page": "/services/design",
+      "element": "Menu",
+      "trigger": "click",
+      "result": null,
+      "verified": false
+    },
+    {
+      "page": "/interactive",
+      "element": "Tab One",
+      "trigger": "click",
+      "result": "panel:panel-1",
+      "verified": true
+    },
+    {
+      "page": "/interactive",
+      "element": "Tab Two",
+      "trigger": "click",
+      "result": "panel:panel-2",
+      "verified": true
+    },
+    {
+      "page": "/interactive",
+      "element": "How long does a redesign take?",
+      "trigger": "click",
+      "result": "expanded=None",
+      "verified": true
+    },
+    {
+      "page": "/interactive",
+      "element": "More Info",
+      "trigger": "click",
+      "result": "expanded=true",
+      "verified": true
+    },
+    {
+      "page": "/spa",
+      "element": "Menu",
+      "trigger": "click",
+      "result": null,
+      "verified": false
+    },
+    {
+      "page": "/old-about",
+      "element": "Menu",
+      "trigger": "click",
+      "result": null,
+      "verified": false
+    },
+    {
+      "page": "/spa-child",
+      "element": "Menu",
+      "trigger": "click",
+      "result": null,
+      "verified": false
+    }
+  ]
+}

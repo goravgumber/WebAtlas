@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# WebAtlas generated crawl outputs
+webatlas-output/
+/*-audit/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

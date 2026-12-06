@@ -1,0 +1,57 @@
+[
+  {
+    "source": "http://127.0.0.1:50617/",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/about",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/orphan",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/services",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/services/design",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/interactive",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/spa",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/contact",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/old-about",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/about?view=summary",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  },
+  {
+    "source": "http://127.0.0.1:50617/spa-child",
+    "target": "https://external.example.org/docs",
+    "method": "navigation_link"
+  }
+]

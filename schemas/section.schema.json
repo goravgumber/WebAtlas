@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webatlas.dev/schemas/section.schema.json",
+  "title": "WebAtlasSection",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "order",
+    "purpose",
+    "evidence"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "section_type": { "type": "string" },
+    "order": { "type": "integer", "minimum": 1 },
+    "purpose": { "type": "string" },
+    "heading": { "type": ["string", "null"] },
+    "subheading": { "type": ["string", "null"] },
+    "content_summary": { "type": ["string", "null"] },
+    "descriptions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "elements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "images_and_media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "src": { "type": ["string", "null"] },
+          "alt": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "ctas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "href": { "type": ["string", "null"] },
+          "style_hint": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "ui_components": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "layout_structure": { "type": ["string", "null"] },
+    "background_and_styling": { "type": ["string", "null"] },
+    "interactive_elements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "interactions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["discovery_method", "verification_status", "confidence"],
+      "properties": {
+        "source_url": { "type": ["string", "null"] },
+        "selector": { "type": ["string", "null"] },
+        "screenshot": { "type": ["string", "null"] },
+        "snippet": { "type": ["string", "null"] },
+        "discovery_method": { "type": "string" },
+        "verification_status": { "type": "string" },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+      }
+    }
+  }
+}
