@@ -29,6 +29,8 @@ class DiscoveryStatus(str, Enum):
     ORPHAN = "orphan"
     QUERY_VARIATION = "query_variation"
     ANCHOR = "anchor"
+    SKIPPED = "skipped"
+    EXCLUDED = "excluded"
 
 
 class AnalysisStatus(str, Enum):
@@ -110,8 +112,10 @@ class RouteRecord(BaseModel):
     redirect_target: str | None = None
     duplicate_of: str | None = None
     pattern: str | None = None
+    template: str | None = None
     depth: int = 0
     page_type: str | None = None
+    analyzed: bool = False
     title: str | None = None
     source_urls: list[str] = Field(default_factory=list)
     notes: str | None = None
@@ -162,7 +166,9 @@ class ViewportAuditResult(BaseModel):
     viewport: str
     width: int
     height: int
-    status: str = "skipped"  # passed | failed | skipped
+    status: str = "skipped"  # passed | failed | inconclusive | skipped
+    failure_category: str | None = None
+    readiness_fallback_used: bool = False
     horizontal_overflow: bool | None = None
     scroll_width: int | None = None
     inner_width: int | None = None
@@ -185,6 +191,7 @@ class PageRecord(BaseModel):
     sections: list[SectionRecord] = Field(default_factory=list)
     shared_components: list[str] = Field(default_factory=list)
     seo: SEOMetadata = Field(default_factory=SEOMetadata)
+    accessibility: dict[str, Any] = Field(default_factory=dict)
     viewports: dict[str, ViewportAuditResult] = Field(default_factory=dict)
     errors: list[str] = Field(default_factory=list)
 
@@ -198,8 +205,12 @@ class InteractionRecord(BaseModel):
     trigger: str
     observed_behavior: str
     destination_or_state: str | None = None
+    status: str = "unverified"  # verified | failed | blocked | unsupported | unverified
     verified: bool = False
     safety_skipped: bool = False
+    blocker: str | None = None
+    keyboard_tested: bool = False
+    keyboard_result: str | None = None
     evidence: Evidence
 
 
@@ -208,10 +219,18 @@ class CoverageReport(BaseModel):
     analyzed_pages: int = 0
     failed_pages: int = 0
     skipped_pages: int = 0
+    skipped_queued_urls: int = 0
+    excluded_routes: int = 0
+    inferred_routes: int = 0
     redirects: int = 0
     duplicates: int = 0
     inaccessible_routes: int = 0
     incomplete_pages: int = 0
+    coverage_ratio: float = 0.0
+    coverage_complete: bool = True
+    by_page_type: dict[str, dict[str, int]] = Field(default_factory=dict)
+    by_template: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    representative_uninspected_pages: list[dict[str, str]] = Field(default_factory=list)
     viewports_inspected: list[str] = Field(default_factory=list)
     viewport_failures: list[str] = Field(default_factory=list)
 

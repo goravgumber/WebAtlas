@@ -15,7 +15,7 @@ Turn any website into an evidence-backed blueprint for your coding agent.
 [![WebAtlas CI](https://github.com/goravgumber/WebAtlas/actions/workflows/ci.yml/badge.svg)](https://github.com/goravgumber/WebAtlas/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-18181B?labelColor=0D9488)](https://www.python.org/downloads/)
 [![MIT License](https://img.shields.io/badge/license-MIT-18181B?labelColor=0D9488)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Agent_Skills-portable-18181B?labelColor=0D9488)](SKILL.md)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-portable-18181B?labelColor=0D9488)](skills/webatlas/SKILL.md)
 
 ```text
 /webatlas https://example.com
@@ -204,7 +204,7 @@ webatlas-output/
 
 - **Design System Extraction** — Captures computed colors, font families, type hierarchy, radii, shadows, and container widths from rendered pages.
 - **Responsive Visual Audit** — Captures desktop (`1440×900`), tablet (`768×1024`), and mobile (`390×844`) PNGs and detects horizontal overflow.
-- **Accessibility Signals** — Checks `img[alt]`, heading hierarchy, and structural SEO signals per page without overclaiming full WCAG compliance.
+- **Accessibility Signals** — Checks `img[alt]`, button/link names, form labels, heading hierarchy, and sampled contrast/focus signals per page without claiming full WCAG compliance.
 - **Website Blueprint Generation** — Outputs a unified, Draft 2020-12 schema-validated JSON blueprint ready for downstream agent consumption.
 - **Redesign Planning** — Generates `redesign-brief.md`, `requirements.md`, and `implementation-plan.md` separating observed facts from assumptions.
 
@@ -296,8 +296,9 @@ python scripts/validate_output.py webatlas-output
 ### Running Tests Locally
 ```bash
 pip install -e ".[dev]"
-pytest -v
+python skills/webatlas/scripts/validate_skill.py
 python scripts/validate_output.py examples/sample-output
+pytest -v
 ```
 
 Automated CI runs on Python `3.10`, `3.11`, and `3.12` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
@@ -308,14 +309,14 @@ Automated CI runs on Python `3.10`, `3.11`, and `3.12` via [`.github/workflows/c
 
 ## Agent Support
 
-Install the Python package (`pip install -e .`), then copy this repository's [`SKILL.md`](SKILL.md) and [`references/`](references/) into your agent's skill directory:
+Install the Python package (`pip install -e .`), then copy the canonical [`skills/webatlas/`](skills/webatlas/) package into your agent's skill directory:
 
 | Host | Skill Path | Invocation | Status |
 |---|---|---|---|
 | **Python CLI** (`webatlas`) | Installed via `pip install -e .` | `webatlas https://example.com` | **Tested** (Windows, Python 3.12 + Chromium) |
-| **Google Antigravity** | `~/.gemini/config/skills/webatlas` | Natural language (`Use WebAtlas on ...`) | Documented; interactive chat unverified |
-| **OpenAI Codex** | `~/.agents/skills/webatlas` | `$webatlas https://example.com` | Documented; runtime unverified |
-| **Claude Code** | `~/.claude/skills/webatlas` | `/webatlas https://example.com` | Documented; runtime unverified |
+| **Google Antigravity** | `~/.gemini/config/skills/webatlas` | `/webatlas` or natural language | **Tested** (`/webatlas` executed against `https://advaiya.com/`) |
+| **OpenAI Codex** | `~/.agents/skills/webatlas` | `$webatlas https://example.com` | Documented integration; runtime unverified |
+| **Claude Code** | `~/.claude/skills/webatlas` | `/webatlas https://example.com` | Documented integration; runtime unverified |
 
 ---
 
@@ -329,9 +330,9 @@ Install the Python package (`pip install -e .`), then copy this repository's [`S
 <details>
 <summary>Additional methodological boundaries</summary>
 
-- **Bounded crawls:** When `--max-pages` or `--max-depth` stops a crawl early, remaining queued URLs are not treated as audited.
-- **Blocked or inconclusive checks:** Overlays (such as cookie banners) or `networkidle` timeouts are surfaced in `limitations` rather than silently reported as clean passes.
-- **Accessibility scope:** Automated checks (`img[alt]`, heading structure) highlight structural signals only and never establish complete WCAG compliance.
+- **Bounded crawls:** When `--max-pages` or `--max-depth` stops a crawl early, remaining queued URLs are marked `skipped` (`not_audited`) and are never treated as audited.
+- **Blocked or inconclusive checks:** Overlays (such as cookie banners) that intercept pointer events are recorded as `blocked` testing limitations rather than broken controls, and `networkidle` timeout fallbacks are marked `inconclusive`.
+- **Accessibility scope:** Automated checks (`img[alt]`, button/link names, form labels, heading structure, and sampled contrast/focus) highlight basic signals only and never establish complete WCAG compliance.
 
 </details>
 
