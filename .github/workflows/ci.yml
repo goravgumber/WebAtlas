@@ -29,6 +29,9 @@ jobs:
       - name: Install Playwright Chromium
         run: python -m playwright install chromium --with-deps
 
+      - name: Validate canonical skill package
+        run: python skills/webatlas/scripts/validate_skill.py
+
       - name: Run pytest suite
         run: pytest -v
 

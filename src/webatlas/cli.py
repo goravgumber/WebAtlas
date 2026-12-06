@@ -29,6 +29,7 @@ from webatlas.reporting import (
 from webatlas.responsive import audit_page_viewports
 from webatlas.sections import extract_sections_from_html
 from webatlas.seo_nav import (
+    analyze_page_accessibility,
     build_component_inventory,
     build_navigation_map,
     classify_page_type,
@@ -137,10 +138,15 @@ def run_webatlas(config: CrawlConfig) -> WebsiteBlueprint:
                     extra_headers=config.auth_headers,
                 )
                 for vp_name, vp_res in vp_results.items():
-                    if vp_res.status == "passed":
+                    if vp_res.status in ("passed", "inconclusive"):
                         viewports_inspected.add(vp_name)
-                    elif vp_res.status == "failed":
+                    if vp_res.status == "failed":
+                        viewports_inspected.add(vp_name)
                         viewport_failures.append(f"{route.normalized_path}:{vp_name} ({vp_res.error})")
+                    elif vp_res.status == "inconclusive":
+                        viewport_failures.append(
+                            f"{route.normalized_path}:{vp_name} [inconclusive] ({vp_res.error})"
+                        )
 
             desktop_shot = (
                 vp_results["desktop"].screenshot_path
@@ -176,10 +182,27 @@ def run_webatlas(config: CrawlConfig) -> WebsiteBlueprint:
                 )
                 all_interactions.extend(ints)
 
+            browser_a11y = (
+                browser.check_page_accessibility(
+                    route.url, extra_headers=config.auth_headers
+                )
+                if do_sections and browser.available
+                else None
+            )
+            a11y = analyze_page_accessibility(
+                fetched.html,
+                route.url,
+                route.normalized_path,
+                browser_checks=browser_a11y,
+            )
+
             status = AnalysisStatus.COMPLETE
-            if do_viewports and any(v.status == "failed" for v in vp_results.values()):
+            if do_viewports and any(
+                v.status in ("failed", "inconclusive") for v in vp_results.values()
+            ):
                 status = AnalysisStatus.PARTIAL
 
+            route.analyzed = True
             pages.append(
                 PageRecord(
                     id=route.id.replace("route-", "page-", 1),
@@ -194,6 +217,7 @@ def run_webatlas(config: CrawlConfig) -> WebsiteBlueprint:
                     sections=sections,
                     shared_components=list(dict.fromkeys(shared)),
                     seo=seo,
+                    accessibility=a11y,
                     viewports=vp_results,
                 )
             )
@@ -207,9 +231,22 @@ def run_webatlas(config: CrawlConfig) -> WebsiteBlueprint:
         )
         comp_inv = build_component_inventory(pages) if do_sections else {"components": []}
 
+        # Select representative sample URLs across distinct page types for design system extraction
+        ds_sample_urls: list[str] = []
+        seen_ds_types: set[str] = set()
+        for p in pages:
+            if p.page_type not in seen_ds_types:
+                ds_sample_urls.append(p.url)
+                seen_ds_types.add(p.page_type)
+        for p in pages:
+            if len(ds_sample_urls) >= 5:
+                break
+            if p.url not in ds_sample_urls:
+                ds_sample_urls.append(p.url)
+
         design_sys = (
             extract_design_system(
-                [p.url for p in pages],
+                ds_sample_urls,
                 pages_html,
                 browser=browser,
                 extra_headers=config.auth_headers,
@@ -218,6 +255,26 @@ def run_webatlas(config: CrawlConfig) -> WebsiteBlueprint:
             in (ExecutionMode.DESIGN, ExecutionMode.REDESIGN, ExecutionMode.PAGE, ExecutionMode.COMPARE)
             else {}
         )
+
+        # Surface interaction blockers & viewport inconclusive timeouts as testing limitations
+        blocked_ints = [i for i in all_interactions if i.status == "blocked"]
+        if blocked_ints:
+            blocked_pages = sorted({i.page for i in blocked_ints})
+            limitations.append(
+                f"Interaction testing was blocked by an overlay/consent banner on {len(blocked_pages)} page(s) "
+                f"({', '.join(blocked_pages[:5])}); {len(blocked_ints)} control(s) could not be pointer-clicked."
+            )
+        inconclusive_vps = [
+            f"{p.route}:{vp_name}"
+            for p in pages
+            for vp_name, vp_res in p.viewports.items()
+            if vp_res.status == "inconclusive"
+        ]
+        if inconclusive_vps:
+            limitations.append(
+                f"Responsive verification was inconclusive (networkidle timeout fallback) on "
+                f"{len(inconclusive_vps)} viewport check(s): {', '.join(inconclusive_vps[:5])}."
+            )
 
         failed_routes = sum(
             1
@@ -228,6 +285,16 @@ def run_webatlas(config: CrawlConfig) -> WebsiteBlueprint:
             1
             for r in discovery.routes
             if r.discovery_status == DiscoveryStatus.INACCESSIBLE
+        )
+        excluded_routes = sum(
+            1
+            for r in discovery.routes
+            if r.discovery_status == DiscoveryStatus.EXCLUDED
+        )
+        inferred_routes = sum(
+            1
+            for r in discovery.routes
+            if r.discovery_status == DiscoveryStatus.INFERRED
         )
         redirects = sum(
             1
@@ -244,19 +311,89 @@ def run_webatlas(config: CrawlConfig) -> WebsiteBlueprint:
         )
         skipped_pages = sum(
             1 for p in pages if p.analysis_status == AnalysisStatus.SKIPPED
+        ) + sum(
+            1 for r in discovery.routes if r.discovery_status == DiscoveryStatus.SKIPPED
+        )
+        analyzed_pages_count = sum(
+            1 for p in pages if p.analysis_status in (AnalysisStatus.COMPLETE, AnalysisStatus.PARTIAL)
+        )
+
+        by_page_type: dict[str, dict[str, int]] = {}
+        by_template: dict[str, dict[str, Any]] = {}
+        representative_uninspected: list[dict[str, str]] = []
+        seen_rep_templates: set[str] = set()
+
+        for r in discovery.routes:
+            if r.discovery_status in (DiscoveryStatus.ANCHOR, DiscoveryStatus.INFERRED):
+                continue
+            pt = r.page_type or "other"
+            pt_bucket = by_page_type.setdefault(
+                pt, {"discovered": 0, "analyzed": 0, "skipped": 0, "excluded": 0, "inaccessible": 0, "broken": 0}
+            )
+            pt_bucket["discovered"] += 1
+            if r.analyzed:
+                pt_bucket["analyzed"] += 1
+            elif r.discovery_status == DiscoveryStatus.SKIPPED:
+                pt_bucket["skipped"] += 1
+            elif r.discovery_status == DiscoveryStatus.EXCLUDED:
+                pt_bucket["excluded"] += 1
+            elif r.discovery_status == DiscoveryStatus.INACCESSIBLE:
+                pt_bucket["inaccessible"] += 1
+            elif r.discovery_status == DiscoveryStatus.BROKEN:
+                pt_bucket["broken"] += 1
+
+            tpl = r.template or r.normalized_path
+            tpl_bucket = by_template.setdefault(
+                tpl, {"discovered": 0, "analyzed": 0, "skipped": 0, "sample_uninspected": []}
+            )
+            tpl_bucket["discovered"] += 1
+            if r.analyzed:
+                tpl_bucket["analyzed"] += 1
+            elif r.discovery_status == DiscoveryStatus.SKIPPED:
+                tpl_bucket["skipped"] += 1
+                if len(tpl_bucket["sample_uninspected"]) < 5:
+                    tpl_bucket["sample_uninspected"].append(r.normalized_path)
+                if tpl not in seen_rep_templates and len(representative_uninspected) < 15:
+                    seen_rep_templates.add(tpl)
+                    representative_uninspected.append(
+                        {
+                            "route": r.normalized_path,
+                            "page_type": pt,
+                            "template": tpl,
+                            "reason": r.notes or "Skipped during bounded crawl",
+                        }
+                    )
+
+        crawlable_discovered = sum(b["discovered"] for b in by_page_type.values())
+        coverage_ratio = (
+            round(analyzed_pages_count / crawlable_discovered, 4)
+            if crawlable_discovered > 0
+            else 0.0
+        )
+        coverage_complete = (
+            discovery.skipped_queued_urls == 0
+            and skipped_pages == 0
+            and failed_routes == 0
+            and inaccessible_routes == 0
         )
 
         coverage = CoverageReport(
             discovered_urls=len(discovery.routes),
-            analyzed_pages=sum(
-                1 for p in pages if p.analysis_status in (AnalysisStatus.COMPLETE, AnalysisStatus.PARTIAL)
-            ),
+            analyzed_pages=analyzed_pages_count,
             failed_pages=failed_routes,
             skipped_pages=skipped_pages,
+            skipped_queued_urls=discovery.skipped_queued_urls,
+            excluded_routes=excluded_routes,
+            inferred_routes=inferred_routes,
             redirects=redirects,
             duplicates=duplicates,
             inaccessible_routes=inaccessible_routes,
             incomplete_pages=incomplete_pages,
+            coverage_ratio=coverage_ratio,
+            coverage_complete=coverage_complete,
+            by_page_type=by_page_type,
+            by_template=by_template,
+            representative_uninspected_pages=representative_uninspected,
             viewports_inspected=sorted(viewports_inspected),
             viewport_failures=viewport_failures,
         )

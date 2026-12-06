@@ -47,6 +47,8 @@ def audit_page_viewports(
             width=vp.width,
             height=vp.height,
             status=metrics.get("status", "failed"),
+            failure_category=metrics.get("failure_category"),
+            readiness_fallback_used=bool(metrics.get("readiness_fallback_used", False)),
             horizontal_overflow=metrics.get("horizontal_overflow"),
             scroll_width=metrics.get("scroll_width"),
             inner_width=metrics.get("inner_width"),

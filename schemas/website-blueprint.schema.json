@@ -44,10 +44,18 @@
         "analyzed_pages": { "type": "integer" },
         "failed_pages": { "type": "integer" },
         "skipped_pages": { "type": "integer" },
+        "skipped_queued_urls": { "type": "integer" },
+        "excluded_routes": { "type": "integer" },
+        "inferred_routes": { "type": "integer" },
         "redirects": { "type": "integer" },
         "duplicates": { "type": "integer" },
         "inaccessible_routes": { "type": "integer" },
         "incomplete_pages": { "type": "integer" },
+        "coverage_ratio": { "type": "number" },
+        "coverage_complete": { "type": "boolean" },
+        "by_page_type": { "type": "object" },
+        "by_template": { "type": "object" },
+        "representative_uninspected_pages": { "type": "array" },
         "viewports_inspected": { "type": "array", "items": { "type": "string" } },
         "viewport_failures": { "type": "array", "items": { "type": "string" } }
       }
