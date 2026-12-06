@@ -1,11 +1,53 @@
 ---
 name: webatlas
-description: Website reconnaissance and redesign blueprint skill. Use when a user provides a website URL and wants to discover routes, extract page sections, map navigation and reusable components, inspect interactive functionality, audit responsive layouts, extract design tokens, or generate an evidence-backed Website Blueprint before redesigning or reconstructing a site.
+description: Website reconnaissance and redesign blueprint skill. Use when a user invokes /WebAtlas, $webatlas, or asks to analyze, crawl, audit, or inspect a website URL before redesigning or reconstructing it. Discovers routes, extracts ordered page sections, maps navigation and reusable components, probes interactive functionality safely, audits responsive layouts, extracts design tokens, and generates a schema-validated Website Blueprint.
 ---
 
 # WebAtlas — Website Intelligence & Redesign Discovery
 
 WebAtlas inspects an existing website and produces a structured, evidence-backed **Website Blueprint** (`webatlas-output/`) that a coding agent can use to redesign or reconstruct the site without overlooking pages, sections, or interactive behaviors.
+
+## Recognized Invocation Triggers
+
+Activate this skill when the user writes any of:
+
+- `$webatlas <url>` or `/WebAtlas <url>` (or `/webatlas`)
+- `Use WebAtlas on <url>`
+- `Analyze this website using WebAtlas`
+- `Inspect <url> before redesigning it`
+- Optional parameters in the request, such as `mode=quick|deep|page|design|functional|redesign|compare` and `compare-target=<url>`
+
+## Interactive Invocation Workflow
+
+1. **Check for a target URL:**
+   - If the user did **not** provide a URL (for example, `$webatlas` or `/WebAtlas`), ask once:
+     > `"Which website URL should WebAtlas inspect?"`
+   - Once the URL is provided, proceed immediately using sensible defaults without re-asking for details already supplied.
+2. **Resolve mode and options:**
+   - Default mode: `redesign`.
+   - If the user explicitly specifies a mode (`quick`, `deep`, `page`, `design`, `functional`, `redesign`, `compare`), honor it.
+   - If `mode=compare` is requested, use the provided `compare-target=<url>` (or ask for the second URL only if missing).
+
+## Execution Workflow
+
+After receiving the URL, execute these steps in order from the installed WebAtlas skill directory:
+
+1. **Check WebAtlas availability:** Confirm `scripts/crawl_website.py` and `src/webatlas/` are accessible in the skill directory.
+2. **Check Python dependencies:** Verify Python 3.10+ and required packages (`httpx`, `beautifulsoup4`, `pydantic`, `jsonschema`).
+3. **Check Playwright Chromium availability:** If Chromium is available, run with browser rendering enabled; if unavailable, inform the user and pass `--no-browser` for static HTTP/HTML fallback.
+4. **Execute the selected CLI mode:**
+   ```bash
+   python scripts/crawl_website.py <url> --mode <mode> --output-dir webatlas-output
+   ```
+   (For `compare` mode, add `--compare-target <second-url>`.)
+   If the CLI fails, report the exact error and stop — **never** silently claim an analysis completed.
+5. **Validate generated JSON schemas:**
+   ```bash
+   python scripts/validate_output.py webatlas-output
+   ```
+6. **Inspect the generated Website Blueprint:** Read `webatlas-output/overview.md` and `webatlas-output/redesign/redesign-brief.md` first, then inspect `pages/*.json`, `components/design-system.json`, `functionality/interactions.json`, and `visual-audit/findings.md`.
+7. **Summarize findings and limitations:** Present discovered routes, section hierarchies, reusable components, interactions, design tokens, and any crawl or viewport limitations honestly.
+8. **Provide the exact output directory:** State the full path to `webatlas-output/` so the user or downstream redesign agent can inspect all artifacts.
 
 ## Execution Modes
 
@@ -18,18 +60,6 @@ WebAtlas inspects an existing website and produces a structured, evidence-backed
 | `functional` | `--mode functional` | Safe interactive functionality mapping (`interactions.json`, `forms.json`) |
 | `redesign` | `--mode redesign` | Complete Website Blueprint (all modules + redesign brief & plan) |
 | `compare` | `--mode compare --compare-target <url>` | Compare original and redesigned websites (`compare-diff.json`) |
-
-## Quick Workflow
-
-1. Run the orchestrator script from the WebAtlas directory:
-   ```bash
-   python scripts/crawl_website.py https://example.com --mode redesign --output-dir webatlas-output
-   ```
-2. Validate the generated output against the JSON Schemas:
-   ```bash
-   python scripts/validate_output.py webatlas-output
-   ```
-3. Read `webatlas-output/overview.md` and `webatlas-output/redesign/redesign-brief.md` first, then inspect `pages/*.json`, `components/design-system.json`, `functionality/interactions.json`, and `visual-audit/findings.md` before writing redesign code.
 
 ## Individual Stage Scripts
 

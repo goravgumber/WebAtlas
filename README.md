@@ -256,35 +256,88 @@ WebAtlas is a **coding-agent skill with supporting executable Python tools** (no
 
 ### OpenAI Codex
 
-Copy or symlink `WebAtlas/` into your Codex skills directory:
+Link or copy the **entire** `WebAtlas/` directory (never copy only `SKILL.md`, because WebAtlas depends on `src/`, `scripts/`, `references/`, and `schemas/`) into your Codex skills directory:
+
+#### Windows PowerShell
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.codex\skills" | Out-Null
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.codex\skills\webatlas" -Target "C:\path\to\WebAtlas"
+```
+
+#### macOS / Linux
 
 ```bash
-# macOS / Linux
+mkdir -p ~/.codex/skills
 ln -s /path/to/WebAtlas ~/.codex/skills/webatlas
 ```
 
-Codex discovers [`SKILL.md`](SKILL.md) via its YAML frontmatter (`name: webatlas`).
+Codex discovers [`SKILL.md`](SKILL.md) automatically via its YAML frontmatter (`name: webatlas`).
 
 ### Claude Code
 
-Copy or symlink `WebAtlas/` into your user or project skills directory:
+Link or copy the **entire** `WebAtlas/` directory into your user or project skills directory:
+
+```powershell
+# Windows PowerShell (user-wide)
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\webatlas" -Target "C:\path\to\WebAtlas"
+```
 
 ```bash
-# User-wide
+# macOS / Linux (user-wide or project-scoped)
 ln -s /path/to/WebAtlas ~/.claude/skills/webatlas
-
-# Or project-scoped
 ln -s /path/to/WebAtlas .claude/skills/webatlas
 ```
 
-### Example Skill Invocations
+### Invoke WebAtlas
+
+WebAtlas uses native agent skill discovery (`name: webatlas` in `SKILL.md`).
+
+> **Host syntax note:** Whether literal `/WebAtlas` slash syntax or `$webatlas` mention syntax is recognized as a built-in command depends on the agent host (for example, Claude Code supports `/webatlas` skill invocation, whereas Codex uses `$webatlas` or natural-language skill matching). Natural-language invocations work across both hosts.
+
+#### Native Skill & URL-Based Invocation
 
 ```text
-Use WebAtlas to inspect https://example.com in redesign mode and summarize the sections and interactions to preserve.
+$webatlas https://example.com
 ```
 
 ```text
-Run WebAtlas in page mode on https://example.com/pricing and validate the generated blueprint.
+Use WebAtlas on https://example.com
+```
+
+```text
+Inspect https://example.com before redesigning it.
+```
+
+#### Invocation Without a URL
+
+If you invoke WebAtlas without a target URL (e.g., `$webatlas` or `/webatlas`), the skill prompts once:
+
+> `"Which website URL should WebAtlas inspect?"`
+
+Once you reply with the URL, WebAtlas runs in `redesign` mode by default.
+
+#### Execution-Mode Examples
+
+```text
+# Full redesign analysis (default mode)
+Use WebAtlas on https://example.com
+
+# Quick route discovery
+Use WebAtlas on https://example.com mode=quick
+
+# Single-page analysis
+Use WebAtlas on https://example.com/about mode=page
+
+# Design audit
+Use WebAtlas on https://example.com mode=design
+
+# Functional analysis
+Use WebAtlas on https://example.com mode=functional
+
+# Compare original with redesigned website
+Use WebAtlas on https://example.com mode=compare compare-target=http://localhost:3000
 ```
 
 ---
