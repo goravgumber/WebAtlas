@@ -6,13 +6,9 @@
   <img src="assets/brand/webatlas-mark.svg" alt="WebAtlas logo" width="72" height="72">
 </picture>
 
-<h1>WebAtlas</h1>
+# Understand any website before you redesign it.
 
-<p><strong>Understand any website before you redesign it.</strong></p>
-
-<p>
-  WebAtlas helps coding agents reverse-engineer existing websites by discovering routes, extracting page sections, mapping components and interactions, and generating evidence-backed redesign blueprints.
-</p>
+WebAtlas is an open-source website intelligence skill for coding agents. Give it a URL, and it discovers the website's routes, pages, sections, navigation, components, and observable interactions. It then generates a structured Website Blueprint to help developers redesign existing applications without missing important functionality.
 
 <p>
   <a href="https://github.com/goravgumber/WebAtlas/actions/workflows/ci.yml"><img src="https://github.com/goravgumber/WebAtlas/actions/workflows/ci.yml/badge.svg" alt="WebAtlas CI"></a>
@@ -20,191 +16,283 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181B?labelColor=0D9488" alt="MIT License"></a>
 </p>
 
-<p>
-  <a href="#installation">Installation</a> &middot;
-  <a href="#execution-modes">Execution Modes</a> &middot;
-  <a href="#see-webatlas-in-action">See WebAtlas in Action</a> &middot;
-  <a href="#configuration-and-cli">CLI Reference</a> &middot;
-  <a href="SKILL.md">Agent Skill Entry (SKILL.md)</a>
-</p>
+**Open-source** &middot; **Python 3.10+** &middot; **Playwright-powered** &middot; **Coding-agent skill + CLI** (not a web app or dashboard)
+
+[Installation](#installation) &middot; [Run Your First Analysis](#run-your-first-analysis) &middot; [Coding Agent Integration](#coding-agent-integration) &middot; [Execution Modes](#execution-modes)
 
 </div>
 
 ---
 
-## The Problem
+## What Can WebAtlas Do?
 
-Redesigning an existing website without structured reconnaissance leads to avoidable regressions:
+### Route Discovery
 
-- **Missing routes:** Hidden, paginated, or client-rendered pages get left behind during migration.
-- **Forgotten sections:** Page-level content blocks are overlooked or reordered inconsistently.
-- **Lost interactions:** Tabs, accordions, disclosures, and form validation rules break silently.
-- **Inconsistent components:** Repeated UI patterns are rebuilt ad hoc instead of consolidated.
-- **Broken responsive behavior:** Tablet and mobile overflow or navigation regressions go unnoticed until late QA.
-- **Incomplete functionality preservation:** Coding agents guess at existing behavior instead of working from verified evidence.
+Find accessible website pages from `robots.txt`, `sitemap.xml`, HTML links, and browser-rendered DOM, and organize them into a route hierarchy.
+
+### Page Section Extraction
+
+Identify individual sections inside every inspected page—such as Hero, About, Features, Services, Pricing, Testimonials, Team, FAQ, Contact, and Footer—while preserving their observed order.
+
+### Navigation Mapping
+
+Understand header navigation, dropdown menus, footer links, breadcrumbs, and internal page relationships.
+
+### Component Discovery
+
+Identify recurring UI patterns across pages such as cards, buttons, headers, footers, and forms.
+
+### Functionality Analysis
+
+Inspect supported observable interactions—such as tabs, accordions, toggles, and form structures—without submitting real forms.
+
+### Design System Extraction
+
+Inspect colors, typography, spacing, border radii, shadows, and layout patterns from rendered pages.
+
+### Responsive Analysis
+
+Capture desktop (`1440×900`), tablet (`768×1024`), and mobile (`390×844`) screenshots and report detectable layout issues such as horizontal overflow.
+
+### Redesign Blueprint
+
+Generate Markdown reports and schema-validated JSON artifacts that another coding agent can use during redesign implementation.
 
 ---
 
-## What WebAtlas Does
+## Concrete Example
 
-| Capability | Description |
+*Illustrative example for `example.com` (actual discovered routes and sections depend on the target website):*
+
+**Discovered route structure:**
+
+```text
+Home
+├── About
+├── Services
+│   ├── Web Development
+│   └── Consulting
+├── Pricing
+├── Blog
+└── Contact
+```
+
+**Example About page section order:**
+
+1. Header
+2. Hero
+3. Company Introduction
+4. Mission and Vision
+5. Team
+6. Testimonials
+7. Footer
+
+---
+
+## Installation
+
+WebAtlas requires **Python 3.10+**.
+
+### Windows PowerShell
+
+Step 1 — Clone the repository:
+
+```powershell
+git clone https://github.com/goravgumber/WebAtlas.git
+```
+
+Step 2 — Enter the directory:
+
+```powershell
+cd WebAtlas
+```
+
+Step 3 — Create a virtual environment:
+
+```powershell
+python -m venv .venv
+```
+
+Step 4 — Activate the virtual environment:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+> If PowerShell blocks script execution, run this process-scoped command first (it only affects your current terminal session):
+>
+> ```powershell
+> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+> ```
+
+Step 5 — Install dependencies (or `pip install -e ".[dev]"` if you also want `pytest` for running tests):
+
+```powershell
+pip install -e .
+```
+
+Step 6 — Install the Playwright Chromium browser:
+
+```powershell
+python -m playwright install chromium
+```
+
+Step 7 — Verify the installation:
+
+```powershell
+webatlas --help
+```
+
+### macOS / Linux
+
+```bash
+git clone https://github.com/goravgumber/WebAtlas.git
+cd WebAtlas
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+python -m playwright install chromium
+webatlas --help
+```
+
+*(Use `pip install -e ".[dev]"` instead of `pip install -e .` if you plan to run the test suite.)*
+
+---
+
+## Run Your First Analysis
+
+With your virtual environment activated, run WebAtlas against a website:
+
+```bash
+webatlas https://example.com --mode redesign --output-dir webatlas-output
+```
+
+Then validate the generated JSON output:
+
+```bash
+python scripts/validate_output.py webatlas-output
+```
+
+**What happens during this run:**
+
+1. WebAtlas discovers accessible routes.
+2. Inspects reachable pages within the configured crawl limits.
+3. Extracts ordered page sections.
+4. Maps navigation and recurring UI patterns.
+5. Analyzes supported observable interactions safely.
+6. Captures desktop, tablet, and mobile screenshots.
+7. Extracts design-system information.
+8. Generates the Website Blueprint and Markdown reports.
+
+*(Note: Not every route or client-side interaction on every website can always be discovered—for example, pages behind authentication or anti-bot gates are skipped and reported as limitations.)*
+
+---
+
+## Explaining the Output
+
+WebAtlas writes a self-contained output directory:
+
+```text
+webatlas-output/
+├── overview.md
+├── website-blueprint.json
+├── discovery/
+│   ├── routes.json
+│   └── navigation-map.json
+├── pages/
+│   ├── home.json
+│   ├── about.json
+│   └── ...
+├── components/
+│   ├── component-inventory.json
+│   └── design-system.json
+├── functionality/
+│   ├── interactions.json
+│   └── forms.json
+├── visual-audit/
+│   ├── desktop/
+│   ├── tablet/
+│   └── mobile/
+└── redesign/
+    ├── redesign-brief.md
+    ├── requirements.md
+    └── implementation-plan.md
+```
+
+| File | Purpose |
 |---|---|
-| **Route Discovery** | Combines `robots.txt`, `sitemap.xml` / sitemap indexes, static HTML links, and Playwright-rendered DOM links; classifies `confirmed`, `inferred`, `redirected`, `duplicate`, `broken`, `inaccessible`, `orphan`, `query_variation`, and `anchor` routes. |
-| **Page Section Extraction** | Extracts ordered page sections (`header`, `hero`, `about`, `features`, `services`, `pricing`, `faq`, `contact`, `footer`, plus descriptive names for custom blocks) with headings, media, CTAs, and DOM evidence. |
-| **Navigation Mapping** | Reconstructs primary, dropdown, and footer navigation, breadcrumbs, inbound/outbound link graphs, and orphan pages. |
-| **Component Inventory** | Inventories UI patterns across pages, distinguishing `confirmed_structural_landmark_reuse` from `visually_similar_unverified` occurrences. |
-| **Interactive Functionality Analysis** | Safely probes tabs, accordions, and toggles via Playwright and inspects form fields/validation attributes without submitting forms. |
-| **Design System Extraction** | Extracts computed colors, typography, font weights, radii, shadows, container widths, and grid/flex patterns via `getComputedStyle` (with static CSS fallback). |
-| **Responsive Analysis** | Audits `desktop` (`1440x900`), `tablet` (`768x1024`), and `mobile` (`390x844`) viewports for horizontal overflow, hidden sections, and mobile navigation controls. |
-| **SEO & Content Extraction** | Extracts titles, meta descriptions, canonical URLs, `H1`–`H3` hierarchy, Open Graph tags, JSON-LD structured data, and image `alt` coverage. |
-| **Redesign Intelligence** | Separates findings into *Observed Facts*, *Evidence-Supported Problems*, *Suggested Improvements*, and *Unverified Assumptions*. |
-| **Evidence & Coverage Reporting** | Records discovery methods, verification status, confidence levels, and explicit crawl/viewport failures in `overview.md`. |
+| `overview.md` | Crawl summary, coverage counts, and any failures or limitations |
+| `website-blueprint.json` | Complete schema-validated JSON blueprint of the site |
+| `discovery/routes.json` | All discovered, redirected, broken, orphan, and inferred routes |
+| `pages/*.json` | Per-page ordered sections, SEO metadata, and evidence |
+| `components/design-system.json` | Measured colors, typography, radii, shadows, and layout patterns |
+| `functionality/interactions.json` | Observed interactive controls and safely inspected forms |
+| `redesign/redesign-brief.md` | Evidence-backed findings and redesign recommendations |
 
 ---
 
-## How It Works
+## Coding Agent Integration
 
-WebAtlas does not provide a hosted website or graphical dashboard. It is a **coding-agent skill** composed of [`SKILL.md`](SKILL.md), Python CLI scripts, Playwright browser automation, structured JSON outputs, Markdown reports, evidence/screenshot artifacts, and a redesign-ready **Website Blueprint**.
+WebAtlas can be used in two ways:
 
-```mermaid
-flowchart TD
-    A["Developer"] --> B["Codex / Claude Code"]
-    B --> C["WebAtlas Skill (SKILL.md + Python CLI)"]
-    C --> D["Website Discovery &amp; Analysis<br/>Routes · Sections · Components · Interactions · Design System"]
-    D --> E["Website Blueprint<br/>Schema-validated JSON + Redesign Brief &amp; Plan"]
-    E --> F["Redesign Implementation<br/>Rebuilt with full structural &amp; functional parity"]
-```
+- **A. Direct CLI execution:** Run `webatlas` or `python scripts/crawl_website.py` directly in your terminal.
+- **B. Coding-agent skill discovery:** Install the **complete `WebAtlas/` repository directory** (never copy only `SKILL.md`, because WebAtlas depends on `src/`, `scripts/`, `references/`, and `schemas/`) into your agent's skill directory.
 
----
+### OpenAI Codex
 
-## See WebAtlas in Action
+- **Skill directory:** `~/.codex/skills/webatlas`
+- **Windows PowerShell:**
+  ```powershell
+  New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.codex\skills" | Out-Null
+  New-Item -ItemType Junction -Path "$env:USERPROFILE\.codex\skills\webatlas" -Target "C:\path\to\WebAtlas"
+  ```
+- **macOS / Linux:**
+  ```bash
+  mkdir -p ~/.codex/skills
+  ln -s /path/to/WebAtlas ~/.codex/skills/webatlas
+  ```
+- **Verify & invoke:** Start a new Codex session so `SKILL.md` (`name: webatlas`) is discovered. Invoke using native skill syntax or natural language:
+  ```text
+  $webatlas https://example.com
+  ```
 
-WebAtlas runs from a terminal or coding-agent session. Below is the end-to-end terminal workflow executed against the local fictional showcase target ([`examples/showcase-site/`](examples/showcase-site/)).
+### Claude Code
 
-### 1. Invoke the Skill Through a Coding Agent
+- **Skill directory:** `~/.claude/skills/webatlas` (user-wide) or `.claude/skills/webatlas` (project-scoped)
+- **Windows PowerShell:**
+  ```powershell
+  New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null
+  New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\webatlas" -Target "C:\path\to\WebAtlas"
+  ```
+- **macOS / Linux:**
+  ```bash
+  mkdir -p ~/.claude/skills
+  ln -s /path/to/WebAtlas ~/.claude/skills/webatlas
+  ```
+- **Verify & invoke:** Start a new Claude Code session. Claude Code supports native slash-style skill invocation or natural language:
+  ```text
+  /webatlas https://example.com
+  ```
 
-```text
-Use WebAtlas to analyze a website in redesign mode. Discover routes, extract every page's sections,
-identify shared components, inspect functionality and generate a complete Website Blueprint.
-```
+### Google Antigravity
 
-### 2. Execute Website Reconnaissance
+- **Skill directory:** `~/.gemini/config/skills/webatlas` (global) or `.agents/skills/webatlas` (workspace-scoped)
+- **Windows PowerShell:**
+  ```powershell
+  New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\skills" | Out-Null
+  New-Item -ItemType Junction -Path "$env:USERPROFILE\.gemini\config\skills\webatlas" -Target "C:\path\to\WebAtlas"
+  ```
+- **macOS / Linux:**
+  ```bash
+  mkdir -p ~/.gemini/config/skills
+  ln -s /path/to/WebAtlas ~/.gemini/config/skills/webatlas
+  ```
+- **Verify & invoke:** Start a new conversation or restart Antigravity to refresh skill discovery. Invoke using natural language:
+  ```text
+  Use WebAtlas on https://example.com in redesign mode.
+  ```
 
-```powershell
-PS> python scripts/crawl_website.py http://127.0.0.1:8000 --mode redesign --max-depth 2 --max-pages 10 --output-dir showcase-blueprint
-WebAtlas complete (redesign): 4 routes, 4 pages analyzed -> showcase-blueprint
-```
-
-### 3. Inspect the Generated Website Blueprint
-
-```powershell
-PS> python -c "
-import json
-from pathlib import Path
-bp = json.loads(Path('showcase-blueprint/website-blueprint.json').read_text())
-print('Pages:', [(p['route'], p['page_type'], len(p['sections'])) for p in bp['pages']])
-for p in bp['pages']:
-    print(f\"  {p['route']}: {[s['section_type'] for s in p['sections']]}\")
-print('Components:', [c['component'] for c in bp['component_inventory']['components']])
-print('Design method:', bp['design_system'].get('measurement_method'))
-print('Interactions:', len(bp['interactions']))
-"
-Pages: [('/', 'landing_page', 5), ('/about.html', 'about_page', 5), ('/services.html', 'service_listing', 5), ('/contact.html', 'contact_page', 3)]
-  /: ['header', 'hero', 'features', 'statistics', 'footer']
-  /about.html: ['header', 'hero', 'mission', 'team', 'footer']
-  /services.html: ['header', 'hero', 'services', 'faq', 'footer']
-  /contact.html: ['header', 'hero', 'footer']
-Components: ['Accordion', 'Button', 'Card', 'Form', 'MainFooter', 'MainHeader', 'NavigationMenu']
-Design method: computed_style
-Interactions: 4
-```
-
-### 4. Validate the Generated Artifacts
-
-```powershell
-PS> python scripts/validate_output.py showcase-blueprint
-OK   showcase-blueprint\website-blueprint.json
-OK   showcase-blueprint\discovery\routes.json
-OK   showcase-blueprint\pages\about-html.json
-OK   showcase-blueprint\pages\contact-html.json
-OK   showcase-blueprint\pages\home.json
-OK   showcase-blueprint\pages\services-html.json
-OK   showcase-blueprint\functionality\interactions.json
-```
-
----
-
-## Route Discovery Example
-
-*Illustrative route hierarchy reconstructed from internal navigation, sitemaps, and nested paths:*
-
-```text
-Home (/)
-├── About (/about)
-├── Services (/services)
-│   ├── Development (/services/development)
-│   └── Consulting (/services/consulting)
-├── Pricing (/pricing)
-├── Blog (/blog)
-└── Contact (/contact)
-```
-
----
-
-## Page Section Extraction Example
-
-*Illustrative About-page section hierarchy showing how WebAtlas preserves DOM order (section types vary by target website and are never treated as universally mandatory):*
-
-1. **Header** — Primary site navigation and brand link
-2. **Hero** — Page headline and introductory value proposition
-3. **Company Introduction** — Background and founding overview
-4. **Mission & Vision** — Core principles and engineering goals
-5. **Team** — Leadership cards and roles
-6. **Testimonials** — Customer quotes (when present on the target page)
-7. **Final CTA** — Primary conversion action (when present)
-8. **Footer** — Secondary links and legal metadata
-
----
-
-## Website Blueprint
-
-WebAtlas writes a schema-validated blueprint bundle including:
-
-- `discovery/routes.json` &amp; `discovery/navigation-map.json`
-- `pages/*.json`
-- `components/component-inventory.json` &amp; `components/design-system.json`
-- `functionality/interactions.json`
-- `website-blueprint.json`
-- `redesign/redesign-brief.md`, `redesign/requirements.md`, and `redesign/implementation-plan.md`
-
-Genuine excerpt from [`examples/sample-output/pages/about.json`](examples/sample-output/pages/about.json):
-
-```json
-{
-  "id": "page-about",
-  "route": "/about",
-  "page_type": "about_page",
-  "title": "About Northstar Studio",
-  "discovery_status": "confirmed",
-  "analysis_status": "complete",
-  "sections": [
-    {
-      "id": "about-about-2",
-      "name": "About & Company Story",
-      "section_type": "about",
-      "order": 2,
-      "purpose": "Explain company background, story, or identity",
-      "heading": "About Northstar Studio",
-      "evidence": {
-        "selector": "#about-intro",
-        "discovery_method": "browser_dom",
-        "verification_status": "observed",
-        "confidence": "high"
-      }
-    }
-  ]
-}
-```
+> If you invoke WebAtlas without a URL, [`SKILL.md`](SKILL.md) instructs the agent to ask `"Which website URL should WebAtlas inspect?"` and then run in `redesign` mode by default.
 
 ---
 
@@ -222,129 +310,12 @@ Genuine excerpt from [`examples/sample-output/pages/about.json`](examples/sample
 
 ---
 
-## Installation
+## Advanced Configuration
 
-WebAtlas requires **Python 3.10+**.
+<details>
+<summary>Advanced CLI options</summary>
 
-### Windows PowerShell
-
-```powershell
-git clone https://github.com/goravgumber/WebAtlas.git
-cd WebAtlas
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-python -m playwright install chromium
-```
-
-### macOS / Linux
-
-```bash
-git clone https://github.com/goravgumber/WebAtlas.git
-cd WebAtlas
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-python -m playwright install chromium
-```
-
----
-
-## Coding Agent Integration
-
-WebAtlas is a **coding-agent skill with supporting executable Python tools** (not a standalone graphical dashboard). Agents read [`SKILL.md`](SKILL.md) and [`references/`](references/) to invoke the CLI scripts and consume the generated `webatlas-output/` blueprint.
-
-### OpenAI Codex
-
-Link or copy the **entire** `WebAtlas/` directory (never copy only `SKILL.md`, because WebAtlas depends on `src/`, `scripts/`, `references/`, and `schemas/`) into your Codex skills directory:
-
-#### Windows PowerShell
-
-```powershell
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.codex\skills" | Out-Null
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.codex\skills\webatlas" -Target "C:\path\to\WebAtlas"
-```
-
-#### macOS / Linux
-
-```bash
-mkdir -p ~/.codex/skills
-ln -s /path/to/WebAtlas ~/.codex/skills/webatlas
-```
-
-Codex discovers [`SKILL.md`](SKILL.md) automatically via its YAML frontmatter (`name: webatlas`).
-
-### Claude Code
-
-Link or copy the **entire** `WebAtlas/` directory into your user or project skills directory:
-
-```powershell
-# Windows PowerShell (user-wide)
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\webatlas" -Target "C:\path\to\WebAtlas"
-```
-
-```bash
-# macOS / Linux (user-wide or project-scoped)
-ln -s /path/to/WebAtlas ~/.claude/skills/webatlas
-ln -s /path/to/WebAtlas .claude/skills/webatlas
-```
-
-### Invoke WebAtlas
-
-WebAtlas uses native agent skill discovery (`name: webatlas` in `SKILL.md`).
-
-> **Host syntax note:** Whether literal `/WebAtlas` slash syntax or `$webatlas` mention syntax is recognized as a built-in command depends on the agent host (for example, Claude Code supports `/webatlas` skill invocation, whereas Codex uses `$webatlas` or natural-language skill matching). Natural-language invocations work across both hosts.
-
-#### Native Skill & URL-Based Invocation
-
-```text
-$webatlas https://example.com
-```
-
-```text
-Use WebAtlas on https://example.com
-```
-
-```text
-Inspect https://example.com before redesigning it.
-```
-
-#### Invocation Without a URL
-
-If you invoke WebAtlas without a target URL (e.g., `$webatlas` or `/webatlas`), the skill prompts once:
-
-> `"Which website URL should WebAtlas inspect?"`
-
-Once you reply with the URL, WebAtlas runs in `redesign` mode by default.
-
-#### Execution-Mode Examples
-
-```text
-# Full redesign analysis (default mode)
-Use WebAtlas on https://example.com
-
-# Quick route discovery
-Use WebAtlas on https://example.com mode=quick
-
-# Single-page analysis
-Use WebAtlas on https://example.com/about mode=page
-
-# Design audit
-Use WebAtlas on https://example.com mode=design
-
-# Functional analysis
-Use WebAtlas on https://example.com mode=functional
-
-# Compare original with redesigned website
-Use WebAtlas on https://example.com mode=compare compare-target=http://localhost:3000
-```
-
----
-
-## Configuration and CLI
-
-Supported options on `webatlas` / `scripts/crawl_website.py`:
+Supported options on `webatlas` (and `python scripts/crawl_website.py`):
 
 | Option | Default | Description |
 |---|---|---|
@@ -362,107 +333,56 @@ Supported options on `webatlas` / `scripts/crawl_website.py`:
 | `--rate-limit` | `0.25` | Delay in seconds between HTTP requests |
 | `--timeout` | `15.0` | Request and browser navigation timeout in seconds |
 
-### Common Commands
+**Examples:**
 
 ```bash
-# 1. Full redesign blueprint
-python scripts/crawl_website.py https://example.com --mode redesign --output-dir webatlas-output
+# Quick route discovery with custom crawl bounds
+webatlas https://example.com --mode quick --max-pages 50 --max-depth 3
 
-# 2. Quick route discovery
-python scripts/crawl_website.py https://example.com --mode quick --max-pages 50 --max-depth 3
+# Single-page inspection
+webatlas https://example.com/about --mode page --output-dir about-audit
 
-# 3. Single-page deep inspection
-python scripts/crawl_website.py https://example.com/pricing --mode page --output-dir pricing-audit
+# Design audit only
+webatlas https://example.com --mode design --output-dir design-audit
 
-# 4. Design system & component audit
-python scripts/crawl_website.py https://example.com --mode design --output-dir design-audit
+# Functional interaction analysis
+webatlas https://example.com --mode functional --output-dir functional-audit
 
-# 5. Functional interaction mapping
-python scripts/crawl_website.py https://example.com --mode functional --output-dir functional-audit
-
-# 6. Original vs redesigned comparison
-python scripts/crawl_website.py https://example.com --mode compare --compare-target http://localhost:3000 --output-dir compare-audit
-
-# 7. JSON Schema validation
-python scripts/validate_output.py webatlas-output
+# Compare original vs redesigned build
+webatlas https://example.com --mode compare --compare-target http://localhost:3000 --output-dir compare-audit
 ```
 
----
-
-## Output Structure
-
-```text
-webatlas-output/
-├── overview.md
-├── website-blueprint.json
-├── discovery/
-│   ├── routes.json
-│   ├── sitemap.md
-│   ├── navigation-map.json
-│   └── external-links.json
-├── pages/
-│   └── <page-slug>.json
-├── components/
-│   ├── component-inventory.json
-│   └── design-system.json
-├── functionality/
-│   ├── interactions.json
-│   ├── forms.json
-│   └── user-flows.json
-├── visual-audit/
-│   ├── desktop/
-│   ├── tablet/
-│   ├── mobile/
-│   └── findings.md
-└── redesign/
-    ├── redesign-brief.md
-    ├── requirements.md
-    └── implementation-plan.md
-```
+</details>
 
 ---
 
 ## Safety and Limitations
 
-- **Authentication, CAPTCHA & paywalls:** WebAtlas never bypasses authentication controls, CAPTCHAs, paywalls, or anti-bot protections.
-- **Safe form inspection:** Forms and validation attributes are inspected without submitting data or triggering consequential actions.
-- **Sensitive header redaction:** Headers such as `Authorization`, `Cookie`, and `X-API-Key` are redacted via `sanitize_headers` and never persisted to reports.
+- **Access boundaries:** WebAtlas never bypasses login walls, CAPTCHAs, paywalls, or anti-bot protections.
+- **No real form submissions:** Forms and validation attributes are inspected safely without submitting data.
 - **`robots.txt` awareness:** Respected by default (`--ignore-robots` is opt-in only).
-- **Evidence & confidence:** Extracted findings record discovery method, verification status, and confidence (`high`, `medium`, `low`). Inferred route patterns are always marked `inferred`.
-- **Static-only fallback:** When Playwright is unavailable or `--no-browser` is set, JS-rendered DOM, computed styles, and interactive state transitions cannot be verified (`estimated_from_css` / `unverified_static_only`).
-- **Component reuse limits:** Multi-page component matches are labeled `visually_similar_unverified` because DOM inspection alone cannot verify shared source-code components.
+- **Confirmed vs. inferred routes:** Pattern-inferred routes (such as `/blog/{slug}`) are always marked `inferred`, never `confirmed`.
+- **Static fallback limits:** When Playwright is unavailable or `--no-browser` is used, JavaScript-rendered DOM, computed styles, and interactive state transitions cannot be verified.
+- **Component reuse limits:** Multi-page component matches are labeled `visually_similar_unverified` because DOM analysis cannot prove shared source-code components.
 
 ---
 
-## Testing and Quality
+## Testing and Project Information
 
-Run the test suite and schema validator locally:
+Run the test suite and validate the included sample output:
 
 ```bash
 pytest -v
 python scripts/validate_output.py examples/sample-output
 ```
 
-- Automated tests in [`tests/`](tests/) cover URL normalization, route discovery, crawl safety, section extraction, Playwright browser rendering, responsive screenshot generation, and Draft 2020-12 JSON Schema validation (**13 tests passing**).
-- Continuous integration runs on Python `3.10`, `3.11`, and `3.12` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
-
----
-
-## Roadmap (Planned)
-
-- Additional framework-specific routing hints (planned)
-- Deeper dynamic route and client-side state discovery (planned)
-- Expanded interactive widget coverage such as modals, carousels, and filters (planned)
-- Visual diffing enhancements for `compare` mode (planned)
+- **Test suite:** **13 tests passing** in [`tests/`](tests/) (covering URL normalization, route discovery, crawl safety, section extraction, Playwright browser rendering, screenshots, and JSON Schema validation).
+- **CI workflow:** Automated tests run on Python `3.10`, `3.11`, and `3.12` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+- **Requirements:** Python `3.10+`.
+- **License:** [MIT License](LICENSE).
 
 ---
 
 ## Author
 
 Created and maintained by **[Gorav Gumber](https://github.com/goravgumber)**.
-
----
-
-## License
-
-Licensed under the [MIT License](LICENSE).
