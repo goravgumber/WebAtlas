@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" width="960" height="210" fill="none" role="img" aria-label="Sample design tokens extracted from Northstar Studio test fixture">
+  <rect x="1" y="1" width="958" height="208" rx="14" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <text x="28" y="34" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">design-system.json  •  measurement_method: computed_style  •  Northstar Studio test fixture</text>
+
+  <!-- Swatch 1 -->
+  <rect x="28" y="54" width="212" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
+  <rect x="40" y="67" width="32" height="32" rx="6" fill="#FFFFFF" stroke="#52525B"/>
+  <text x="82" y="80" fill="#F8FAFC" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="600">Background</text>
+  <text x="82" y="96" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">rgb(255, 255, 255)</text>
+
+  <!-- Swatch 2 -->
+  <rect x="256" y="54" width="212" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
+  <rect x="268" y="67" width="32" height="32" rx="6" fill="#1F2937" stroke="#52525B"/>
+  <text x="310" y="80" fill="#F8FAFC" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="600">Text Primary</text>
+  <text x="310" y="96" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">rgb(31, 41, 55)</text>
+
+  <!-- Swatch 3 -->
+  <rect x="484" y="54" width="212" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
+  <rect x="496" y="67" width="32" height="32" rx="6" fill="#2563EB"/>
+  <text x="538" y="80" fill="#F8FAFC" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="600">Primary CTA</text>
+  <text x="538" y="96" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">rgb(37, 99, 235)</text>
+
+  <!-- Swatch 4 -->
+  <rect x="712" y="54" width="220" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
+  <rect x="724" y="67" width="32" height="32" rx="6" fill="#F0F0F0" stroke="#52525B"/>
+  <text x="766" y="80" fill="#F8FAFC" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="600">Secondary Button</text>
+  <text x="766" y="96" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11">rgb(240, 240, 240)</text>
+
+  <!-- Typography & Layout Row -->
+  <rect x="28" y="128" width="440" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="42" y="151" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">TYPOGRAPHY</text>
+  <text x="42" y="170" fill="#F8FAFC" font-family="Inter, -apple-system, sans-serif" font-size="12">Arial, sans-serif  •  H1 32px/700  •  H2 24px/700  •  Body 16px/400</text>
+
+  <rect x="484" y="128" width="448" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="498" y="151" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="10" font-weight="700">LAYOUT &amp; TOKENS</text>
+  <text x="498" y="170" fill="#F8FAFC" font-family="Inter, -apple-system, sans-serif" font-size="12">Container: 1120px  •  Grid: CSS grid  •  Radius: 6px</text>
+</svg>
