@@ -10,6 +10,28 @@ from webatlas.safety import is_safe_interactive_control, sanitize_untrusted_text
 from webatlas.url_utils import url_to_slug
 
 
+def _classify_click_blocker(exc: Exception) -> tuple[str, str | None]:
+    """Distinguish overlay-blocked clicks from genuine interaction failures."""
+    msg = str(exc)
+    low = msg.lower()
+    if "intercepts pointer events" in low:
+        if "cookie" in low or "consent" in low:
+            return (
+                "blocked",
+                "Cookie consent overlay/backdrop intercepted pointer events (testing limitation, not a broken control).",
+            )
+        if "overlay" in low or "backdrop" in low or "modal" in low or "dialog" in low:
+            return (
+                "blocked",
+                "Modal or overlay backdrop intercepted pointer events (testing limitation).",
+            )
+        return (
+            "blocked",
+            "Another element intercepted pointer events during click test.",
+        )
+    return ("failed", None)
+
+
 def _static_interactions_from_html(
     html: str, page_url: str, route: str
 ) -> list[InteractionRecord]:
@@ -37,6 +59,7 @@ def _static_interactions_from_html(
                 trigger="submit (not executed for safety)",
                 observed_behavior=f"Form with {len(fields)} fields: {', '.join(fields[:8])}",
                 destination_or_state=form.get("action") or "same_page",
+                status="unverified",
                 verified=False,
                 safety_skipped=True,
                 evidence=Evidence(
@@ -62,6 +85,7 @@ def _static_interactions_from_html(
                 trigger="click",
                 observed_behavior=reason if not safe else "Detected button element (static inspection only)",
                 destination_or_state=btn.get("aria-controls") or None,
+                status="unsupported" if not safe else "unverified",
                 verified=False,
                 safety_skipped=not safe,
                 evidence=Evidence(
@@ -86,6 +110,7 @@ def _static_interactions_from_html(
                 trigger="click",
                 observed_behavior="Tab trigger detected in static DOM",
                 destination_or_state=tab.get("aria-controls") or tab.get("data-tab"),
+                status="unverified",
                 verified=False,
                 safety_skipped=False,
                 evidence=Evidence(
@@ -111,6 +136,7 @@ def _static_interactions_from_html(
                 trigger="click",
                 observed_behavior="Native <details> disclosure element",
                 destination_or_state="open" if det.has_attr("open") else "closed",
+                status="unverified",
                 verified=False,
                 safety_skipped=False,
                 evidence=Evidence(
@@ -142,10 +168,9 @@ def analyze_page_interactions(
     context = None
     try:
         context, page = browser.new_page(extra_headers=extra_headers)
-        page.goto(page_url, wait_until="networkidle", timeout=browser.timeout_ms)
-        page.wait_for_timeout(150)
+        browser._goto_with_fallback(page, page_url)
 
-        # 1. Inspect forms safely (never submit)
+        # 1. Inspect forms safely (never submit); test safe keyboard focus on first field
         forms_info = page.evaluate(
             """() => Array.from(document.querySelectorAll('form')).map((f, idx) => {
                 const inputs = Array.from(f.querySelectorAll('input, select, textarea')).map(el => ({
@@ -166,6 +191,18 @@ def analyze_page_interactions(
                 f"{inp['name']}({inp['type']}{',required' if inp['required'] else ''})"
                 for inp in f["inputs"][:8]
             )
+            kb_tested = False
+            kb_result = None
+            try:
+                first_input = page.locator("form").nth(i - 1).locator(
+                    "input:not([type='hidden']):not([type='submit']):not([type='reset']):not([type='image']):not([type='button']), textarea, select"
+                ).first
+                if first_input.count() > 0 and first_input.is_visible():
+                    first_input.focus(timeout=1000)
+                    kb_tested = True
+                    kb_result = "First form control accepted keyboard focus (form not submitted)"
+            except Exception:
+                pass
             records.append(
                 InteractionRecord(
                     id=f"{slug}-form-{i}",
@@ -175,8 +212,11 @@ def analyze_page_interactions(
                     trigger="submit (not executed for safety)",
                     observed_behavior=f"Inspected form with {len(f['inputs'])} fields: {field_desc}",
                     destination_or_state=f["action"],
-                    verified=True,
+                    status="unverified",
+                    verified=False,
                     safety_skipped=True,
+                    keyboard_tested=kb_tested,
+                    keyboard_result=kb_result,
                     evidence=Evidence(
                         source_url=page_url,
                         selector=f"#{f['id']}" if f.get("id") else "form",
@@ -195,12 +235,61 @@ def analyze_page_interactions(
             if not tab.is_visible():
                 continue
             label = sanitize_untrusted_text(tab.inner_text(), 60) or f"Tab {i+1}"
+            # Safety guard: skip controls inside forms, submit buttons, navigating links, or destructive labels
+            tab_meta = tab.evaluate(
+                """el => ({
+                    tag: el.tagName.toLowerCase(),
+                    type: el.getAttribute('type'),
+                    href: el.getAttribute('href'),
+                    inForm: Boolean(el.closest('form'))
+                })"""
+            )
+            safe, reason = is_safe_interactive_control(tab_meta["tag"], tab_meta["type"], label)
+            navigates_away = (
+                tab_meta["tag"] == "a"
+                and tab_meta["href"]
+                and not tab_meta["href"].strip().startswith("#")
+            )
+            if not safe or tab_meta["inForm"] or navigates_away:
+                records.append(
+                    InteractionRecord(
+                        id=f"{slug}-tab-{i+1}",
+                        element_name=label,
+                        element_type="tab",
+                        page=route,
+                        trigger="click",
+                        observed_behavior=reason or "Skipped tab interaction for safety (form/navigation/destructive guard)",
+                        status="unsupported",
+                        verified=False,
+                        safety_skipped=True,
+                        evidence=Evidence(
+                            source_url=page_url,
+                            selector="[role='tab']",
+                            discovery_method="browser_dom",
+                            verification_status="safety_skipped",
+                            confidence=ConfidenceLevel.MEDIUM,
+                        ),
+                    )
+                )
+                continue
             try:
                 before_selected = tab.get_attribute("aria-selected")
                 tab.click(timeout=2000)
                 page.wait_for_timeout(80)
                 after_selected = tab.get_attribute("aria-selected")
                 target_id = tab.get_attribute("aria-controls") or tab.get_attribute("data-tab")
+                kb_tested = False
+                kb_result = None
+                if i == 0 and tab_count > 1:
+                    try:
+                        tab.focus(timeout=1000)
+                        page.keyboard.press("ArrowRight")
+                        page.wait_for_timeout(60)
+                        next_selected = tabs.nth(1).get_attribute("aria-selected")
+                        kb_tested = True
+                        kb_result = f"ArrowRight moved/checked next tab (aria-selected={next_selected})"
+                    except Exception:
+                        pass
                 records.append(
                     InteractionRecord(
                         id=f"{slug}-tab-{i+1}",
@@ -210,8 +299,11 @@ def analyze_page_interactions(
                         trigger="click",
                         observed_behavior=f"Tab clicked (aria-selected: {before_selected} -> {after_selected})",
                         destination_or_state=f"panel:{target_id}" if target_id else "tab_switched",
+                        status="verified",
                         verified=True,
                         safety_skipped=False,
+                        keyboard_tested=kb_tested,
+                        keyboard_result=kb_result,
                         evidence=Evidence(
                             source_url=page_url,
                             selector=f"[role='tab']:nth-of-type({i+1})",
@@ -222,6 +314,19 @@ def analyze_page_interactions(
                     )
                 )
             except Exception as exc:
+                status_kind, blocker_msg = _classify_click_blocker(exc)
+                kb_tested = False
+                kb_result = None
+                if status_kind == "blocked":
+                    try:
+                        tab.focus(timeout=1000)
+                        page.keyboard.press("Enter")
+                        page.wait_for_timeout(60)
+                        kb_after = tab.get_attribute("aria-selected")
+                        kb_tested = True
+                        kb_result = f"Keyboard Enter attempted while pointer blocked (aria-selected={kb_after})"
+                    except Exception:
+                        pass
                 records.append(
                     InteractionRecord(
                         id=f"{slug}-tab-{i+1}",
@@ -229,14 +334,22 @@ def analyze_page_interactions(
                         element_type="tab",
                         page=route,
                         trigger="click",
-                        observed_behavior=f"Tab interaction failed: {exc}",
+                        observed_behavior=(
+                            f"Tab interaction blocked: {blocker_msg}"
+                            if status_kind == "blocked"
+                            else f"Tab interaction failed: {exc}"
+                        ),
+                        status=status_kind,
                         verified=False,
+                        blocker=blocker_msg,
+                        keyboard_tested=kb_tested,
+                        keyboard_result=kb_result,
                         evidence=Evidence(
                             source_url=page_url,
                             selector="[role='tab']",
                             discovery_method="browser_interaction",
-                            verification_status="failed",
-                            confidence=ConfidenceLevel.LOW,
+                            verification_status=status_kind,
+                            confidence=ConfidenceLevel.MEDIUM if status_kind == "blocked" else ConfidenceLevel.LOW,
                         ),
                     )
                 )
@@ -259,6 +372,7 @@ def analyze_page_interactions(
                         page=route,
                         trigger="click",
                         observed_behavior=reason or "Skipped for safety",
+                        status="unsupported",
                         verified=False,
                         safety_skipped=True,
                         evidence=Evidence(
@@ -285,6 +399,7 @@ def analyze_page_interactions(
                         trigger="click",
                         observed_behavior=f"Toggled disclosure/menu (aria-expanded: {before_exp} -> {after_exp})",
                         destination_or_state=f"expanded={after_exp}",
+                        status="verified",
                         verified=True,
                         safety_skipped=False,
                         evidence=Evidence(
@@ -296,8 +411,32 @@ def analyze_page_interactions(
                         ),
                     )
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                status_kind, blocker_msg = _classify_click_blocker(exc)
+                records.append(
+                    InteractionRecord(
+                        id=f"{slug}-acc-{i+1}",
+                        element_name=str(label),
+                        element_type="accordion_or_toggle",
+                        page=route,
+                        trigger="click",
+                        observed_behavior=(
+                            f"Toggle interaction blocked: {blocker_msg}"
+                            if status_kind == "blocked"
+                            else f"Toggle interaction failed: {exc}"
+                        ),
+                        status=status_kind,
+                        verified=False,
+                        blocker=blocker_msg,
+                        evidence=Evidence(
+                            source_url=page_url,
+                            selector="details > summary, button[aria-expanded]",
+                            discovery_method="browser_interaction",
+                            verification_status=status_kind,
+                            confidence=ConfidenceLevel.MEDIUM if status_kind == "blocked" else ConfidenceLevel.LOW,
+                        ),
+                    )
+                )
 
     except Exception:
         return _static_interactions_from_html(html, page_url, route)

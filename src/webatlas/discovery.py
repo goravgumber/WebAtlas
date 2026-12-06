@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from webatlas.browser import BrowserSession
 from webatlas.models import CrawlConfig, DiscoveryStatus, RouteRecord
 from webatlas.safety import USER_AGENT, RateLimiter, RobotsPolicy, fetch_robots_policy
+from webatlas.seo_nav import classify_page_type, infer_route_template
 from webatlas.url_utils import (
     extract_fragment,
     infer_route_patterns,
@@ -46,6 +47,7 @@ class DiscoveryResult:
     outbound_links: dict[str, set[str]] = field(default_factory=dict)
     robots_policy: RobotsPolicy = field(default_factory=RobotsPolicy)
     limitations: list[str] = field(default_factory=list)
+    skipped_queued_urls: int = 0
 
 
 def _parse_sitemap_xml(
@@ -407,6 +409,28 @@ def discover_routes(
                     )
                 ):
                     queue.append((norm_target, depth + 1, link_method, current_url))
+                elif not matches_url_filters(
+                    norm_target, config.allowed_patterns, config.excluded_patterns
+                ):
+                    rec_ex = _ensure_route(
+                        norm_target,
+                        depth + 1,
+                        link_method,
+                        current_url,
+                        status=DiscoveryStatus.EXCLUDED,
+                    )
+                    if not rec_ex.notes:
+                        rec_ex.notes = "Excluded by URL filter"
+                elif norm_target not in visited and depth + 1 > config.max_depth:
+                    rec_sk = _ensure_route(
+                        norm_target,
+                        depth + 1,
+                        link_method,
+                        current_url,
+                        status=DiscoveryStatus.SKIPPED,
+                    )
+                    if not rec_sk.notes:
+                        rec_sk.notes = f"Skipped: exceeds max_depth={config.max_depth} (not audited)"
                 else:
                     _ensure_route(norm_target, depth + 1, link_method, current_url)
 
@@ -422,14 +446,49 @@ def discover_routes(
                 rec.notes = "Found in sitemap.xml with no inbound internal links"
 
         # 5. Infer dynamic route patterns (never marked confirmed)
-        confirmed_paths = [
+        all_paths_for_patterns = [
             r.normalized_path
             for r in route_records.values()
-            if r.discovery_status in (DiscoveryStatus.CONFIRMED, DiscoveryStatus.ORPHAN)
+            if r.discovery_status
+            in (DiscoveryStatus.CONFIRMED, DiscoveryStatus.ORPHAN, DiscoveryStatus.SKIPPED)
             and "?" not in r.normalized_path
         ]
-        inferred = infer_route_patterns(confirmed_paths)
+        inferred = infer_route_patterns(all_paths_for_patterns)
+        inferred_pattern_list = [inf["pattern"] for inf in inferred]
+
+        if crawled_count >= config.max_pages and queue:
+            skipped_unique: set[str] = set()
+            for q_url, q_depth, q_method, q_src in queue:
+                if q_url not in visited:
+                    skipped_unique.add(q_url)
+                    if q_url not in route_records:
+                        rec_q = _ensure_route(
+                            q_url,
+                            q_depth,
+                            q_method,
+                            q_src,
+                            status=DiscoveryStatus.SKIPPED,
+                        )
+                        rec_q.notes = (
+                            f"Queued URL skipped due to max_pages={config.max_pages} (not audited)"
+                        )
+            result.skipped_queued_urls = len(skipped_unique)
+            result.limitations.append(
+                f"Crawl stopped at max_pages={config.max_pages}; {len(queue)} queued URLs "
+                f"({len(skipped_unique)} unique) were skipped and NOT audited."
+            )
+
         all_routes = list(route_records.values()) + list(anchor_records.values())
+        for r in all_routes:
+            if not r.page_type:
+                r.page_type = classify_page_type(r.url, "", r.title)
+            if not r.template:
+                r.template = (
+                    r.pattern
+                    if r.pattern
+                    else infer_route_template(r.normalized_path, inferred_pattern_list)
+                )
+
         for inf in inferred:
             pat = inf["pattern"]
             all_routes.append(
@@ -440,14 +499,11 @@ def discover_routes(
                     discovery_status=DiscoveryStatus.INFERRED,
                     discovery_methods=["pattern_inference"],
                     pattern=pat,
+                    template=pat,
+                    page_type=classify_page_type(urljoin(root_norm, pat), "", None),
                     depth=1,
                     notes=f"Inferred from {inf['count']} sibling routes: {', '.join(inf['examples'][:3])}",
                 )
-            )
-
-        if crawled_count >= config.max_pages and queue:
-            result.limitations.append(
-                f"Crawl stopped at max_pages={config.max_pages}; {len(queue)} queued URLs were skipped."
             )
 
         result.routes = all_routes

@@ -56,6 +56,9 @@
         "external_links_count": { "type": "integer" }
       }
     },
+    "accessibility": {
+      "type": "object"
+    },
     "viewports": {
       "type": "object"
     },

@@ -22,8 +22,15 @@
     "trigger": { "type": "string" },
     "observed_behavior": { "type": "string" },
     "destination_or_state": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": ["verified", "failed", "blocked", "unsupported", "unverified"]
+    },
     "verified": { "type": "boolean" },
     "safety_skipped": { "type": "boolean" },
+    "blocker": { "type": ["string", "null"] },
+    "keyboard_tested": { "type": "boolean" },
+    "keyboard_result": { "type": ["string", "null"] },
     "evidence": {
       "type": "object",
       "required": ["discovery_method", "verification_status", "confidence"],
