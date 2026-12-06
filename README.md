@@ -309,14 +309,16 @@ Automated CI runs on Python `3.10`, `3.11`, and `3.12` via [`.github/workflows/c
 
 ## Agent Support
 
-Install the Python package (`pip install -e .`), then copy the canonical [`skills/webatlas/`](skills/webatlas/) package into your agent's skill directory:
+Install the Python package (`pip install -e .`), then use WebAtlas directly or through an Agent Skills-compatible coding agent.
 
-| Host | Skill Path | Invocation | Status |
-|---|---|---|---|
-| **Python CLI** (`webatlas`) | Installed via `pip install -e .` | `webatlas https://example.com` | **Tested** (Windows, Python 3.12 + Chromium) |
-| **Google Antigravity** | `~/.gemini/config/skills/webatlas` | `/webatlas` or natural language | **Tested** (`/webatlas` executed against `https://advaiya.com/`) |
-| **OpenAI Codex** | `~/.agents/skills/webatlas` | `$webatlas https://example.com` | Documented integration; runtime unverified |
-| **Claude Code** | `~/.claude/skills/webatlas` | `/webatlas https://example.com` | Documented integration; runtime unverified |
+**Tested**
+- **Python CLI (`webatlas`)** — Verified direct terminal execution (`webatlas https://example.com --mode redesign`).
+- **Google Antigravity CLI (`/webatlas`)** — Verified end-to-end using the canonical [`skills/webatlas/`](skills/webatlas/) package.
+
+**Portable Integration**
+- **Agent Skills-compatible coding agents** — WebAtlas follows the portable Agent Skills folder structure with a canonical [`skills/webatlas/SKILL.md`](skills/webatlas/SKILL.md).
+- Install the complete [`skills/webatlas/`](skills/webatlas/) package into your host agent's configured skills directory.
+- Host-specific discovery, activation syntax, permissions, and execution behavior depend on the host agent. Individual third-party host runtimes are not claimed as verified without testing.
 
 ---
 
