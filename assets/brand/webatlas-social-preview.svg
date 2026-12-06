@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" fill="none" role="img" aria-label="WebAtlas — Understand the website before you redesign it.">
+  <rect width="1280" height="640" fill="#FAFAFA"/>
+  <!-- Subtle architectural grid -->
+  <path d="M0 160H1280M0 320H1280M0 480H1280M320 0V640M640 0V640M960 0V640" stroke="#E4E4E7" stroke-width="1"/>
+  <rect x="72" y="72" width="1136" height="496" rx="20" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+
+  <!-- Brand Mark -->
+  <g transform="translate(136, 152)">
+    <rect x="4" y="4" width="76" height="76" rx="16" stroke="#18181B" stroke-width="4"/>
+    <path d="M26 26V42M26 42H58M26 42V58M58 42V58" stroke="#18181B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 26V42H58" stroke="#0D9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="19" y="19" width="14" height="14" rx="3" fill="#0D9488"/>
+    <rect x="19" y="51" width="14" height="14" rx="3" fill="#18181B"/>
+    <rect x="51" y="51" width="14" height="14" rx="3" fill="#18181B"/>
+    <rect x="51" y="19" width="14" height="14" rx="3" stroke="#18181B" stroke-width="3"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="140" y="308" fill="#18181B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">Web<tspan fill="#0D9488">Atlas</tspan></text>
+  <text x="140" y="366" fill="#3F3F46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="500">Understand the website before you redesign it.</text>
+  <text x="140" y="414" fill="#71717A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="400">Website Intelligence &amp; Redesign Discovery for Coding Agents</text>
+
+  <!-- Feature pills -->
+  <g transform="translate(140, 464)">
+    <rect x="0" y="0" width="164" height="38" rx="8" fill="#F4F4F5" stroke="#E4E4E7"/>
+    <text x="82" y="24" text-anchor="middle" fill="#18181B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500">Route Discovery</text>
+
+    <rect x="178" y="0" width="184" height="38" rx="8" fill="#F4F4F5" stroke="#E4E4E7"/>
+    <text x="270" y="24" text-anchor="middle" fill="#18181B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500">Section Extraction</text>
+
+    <rect x="376" y="0" width="188" height="38" rx="8" fill="#F4F4F5" stroke="#E4E4E7"/>
+    <text x="470" y="24" text-anchor="middle" fill="#18181B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500">Responsive Audits</text>
+
+    <rect x="578" y="0" width="196" height="38" rx="8" fill="#CCFBF1" stroke="#99F6E4"/>
+    <text x="676" y="24" text-anchor="middle" fill="#0F766E" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Website Blueprint</text>
+  </g>
+
+  <!-- Right-side schematic blueprint diagram -->
+  <g transform="translate(880, 152)">
+    <rect x="0" y="0" width="248" height="296" rx="14" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="1.5"/>
+    <rect x="20" y="22" width="110" height="12" rx="4" fill="#18181B"/>
+    <rect x="20" y="44" width="160" height="8" rx="3" fill="#A1A1AA"/>
+    <rect x="20" y="74" width="208" height="54" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5"/>
+    <rect x="34" y="88" width="90" height="10" rx="3" fill="#0D9488"/>
+    <rect x="34" y="106" width="140" height="7" rx="3" fill="#D4D4D8"/>
+    <rect x="20" y="142" width="98" height="64" rx="8" fill="#FFFFFF" stroke="#D4D4D8"/>
+    <rect x="130" y="142" width="98" height="64" rx="8" fill="#FFFFFF" stroke="#D4D4D8"/>
+    <rect x="20" y="220" width="208" height="54" rx="8" fill="#FFFFFF" stroke="#D4D4D8"/>
+    <rect x="34" y="236" width="120" height="8" rx="3" fill="#18181B"/>
+    <rect x="34" y="252" width="170" height="7" rx="3" fill="#D4D4D8"/>
+  </g>
+</svg>
